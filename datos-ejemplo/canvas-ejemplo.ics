@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ejemplo ficticio del panel//ES
+X-WR-CALNAME:Calendario de ejemplo (ficticio)
+BEGIN:VEVENT
+UID:evento-ejemplo-1
+DTSTART;VALUE=DATE:20261104
+SUMMARY:Entregable Sesión 2 · Luz y encuadre [Curso de Iniciación a la Fotografía (miércoles)]
+END:VEVENT
+BEGIN:VEVENT
+UID:evento-ejemplo-2
+DTSTART;VALUE=DATE:20261104
+SUMMARY:Entregable Sesión 3 · Retrato en exteriores [Curso de Iniciación a la Fotografía (
+ miércoles)]
+END:VEVENT
+BEGIN:VEVENT
+UID:evento-ejemplo-3
+DTSTART:20261110T225900Z
+SUMMARY:Actividad 3\, escalas mayores [02 Música]
+END:VEVENT
+BEGIN:VEVENT
+UID:evento-ejemplo-4
+DTSTART;VALUE=DATE:20261117
+SUMMARY:Test Tema 2 Final [07 Filosofía y Pensamiento (I)]
+END:VEVENT
+END:VCALENDAR

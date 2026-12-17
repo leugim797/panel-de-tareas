@@ -1,0 +1,98 @@
+/* ===== Móvil: una columna, cajón como hoja inferior ===== */
+@media (max-width: 760px) {
+  h1 { font-size: 1.5rem; }
+  /* Navegación: la barra lateral pasa a barra superior (siempre a la vista: marca, Sincronizar, Copia de seguridad, cajón
+     y «Más») y las cuatro páginas, a una barra fija abajo. Sus alturas las mide 12-cabecera.js. */
+  body { padding-left: 0; }
+  .cabecera {
+    position: sticky; bottom: auto; width: auto; flex-direction: row; align-items: center; gap: 6px; overflow: visible;
+    min-height: var(--alto-barra-superior-movil); padding: 0 8px 0 14px;
+    border-right: 0; border-bottom: var(--ancho) solid var(--linea);
+  }
+  .marca { padding: 0; margin-right: auto; }
+  .menu-principal {
+    position: fixed; left: 0; right: 0; bottom: 0; gap: 0;
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+    min-height: var(--alto-barra-paginas-movil);
+    background: var(--superficie); border-top: var(--ancho) solid var(--linea);
+  }
+  .menu-principal a {
+    flex-direction: column; justify-content: center; gap: 2px; padding: 0 2px; font-size: 0.8125rem; text-align: center;
+    border: 0; border-top: var(--ancho-marca-pagina) solid transparent; border-radius: 0;
+  }
+  .menu-principal a::before { display: none; }
+  .menu-principal a[aria-current="page"] { border-top-color: var(--sec); background: none; }
+  /* Sincronizar, Copia de seguridad, cajón y «Más»: botones de 44 px con solo el icono (conservan su nombre accesible) */
+  .herramientas { display: contents; }
+  .estado-sync { order: 1; flex-wrap: nowrap; gap: 6px; }
+  .estado-sync .punto { margin-left: 0; }
+  .estado-sync .boton { flex: 0 0 auto; }
+  .estado-sync .texto-sync {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .cabecera .texto-boton, #menu-copia > summary .texto-boton { display: none; }
+  #boton-sincronizar, #menu-copia > summary, .boton-barra-movil { width: var(--toque); padding: 0; }
+  #menu-copia { order: 2; }
+  #menu-copia > summary { position: relative; justify-content: center; }
+  #menu-copia > summary::after { display: none; }
+  .icono-descarga { display: block; }
+  .necesita-copia .icono-descarga { display: none; }
+  .necesita-copia .icono-aviso { display: block; }
+  /* Insignia «!» sobre el botón cuando la copia está antigua (el color solo no basta) */
+  .necesita-copia .insignia-copia {
+    --lado-insignia: 18px;
+    display: flex; position: absolute; top: calc(var(--lado-insignia) / -3); right: calc(var(--lado-insignia) / -3);
+    width: var(--lado-insignia); height: var(--lado-insignia); border-radius: 50%; align-items: center; justify-content: center;
+    background: var(--naranja); color: var(--naranja-sobre); font-size: 0.6875rem; font-weight: 700;
+  }
+  #abrir-hoja, #boton-mas { display: inline-flex; }
+  #abrir-hoja { order: 3; position: relative; width: auto; min-width: var(--toque); padding: 0 8px; }
+  #boton-mas { order: 4; }
+  /* Los paneles (copia y «Más») cuelgan de la barra superior, a todo su ancho */
+  .desplegable-panel, .panel-mas {
+    position: absolute; left: 8px; right: 8px; top: 100%; z-index: 30; padding: 6px; margin-top: 6px;
+    background: var(--interior); border: var(--ancho) solid var(--contorno); border-radius: var(--radio-boton);
+    box-shadow: var(--sombra-flotante);
+    max-height: calc(100dvh - var(--alto-cabecera-fija, 0px) - var(--alto-barra-inferior, 0px) - 16px); overflow-y: auto;
+  }
+  .texto-copia-panel { display: block; }
+  .necesita-copia-texto { color: var(--naranja-texto); font-weight: 600; }
+  .panel-mas { display: none; }
+  .cabecera.mas-abierto .panel-mas { display: flex; }
+  .panel-mas .enlace-ajustes { font-size: 0.9375rem; }
+  .disposicion { display: block; min-height: 0; }
+  /* Abajo, sitio para la barra de páginas (su alto lo mide 12-cabecera.js) y un margen */
+  main { padding: 16px 16px calc(var(--alto-barra-inferior, 64px) + 32px + var(--alto-notificacion, 0px) + var(--alto-barra-sincronizacion, 0px)); gap: var(--separacion-movil); }
+  .tarjeta { padding: 14px 16px; }
+  /* El margen negativo del botón de plegar lo sacaba 8 px de la cabecera y la hacía desbordar */
+  .boton-plegar { margin-right: 0; }
+  .pestana-cajon { display: none; }
+  .asa-cajon { display: none; }  /* La hoja inferior va a todo lo ancho: no se cambia su anchura */
+  /* En móvil no hay pestaña (está la barra inferior): no hace falta reservarle sitio */
+  .disposicion.cajon-cerrado main { padding-right: 16px; }
+  .cajon {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    top: auto; width: auto; height: auto; max-height: 85vh; overflow-y: auto; align-self: auto;
+    border-left: 0; border-top: var(--ancho) solid var(--contorno);
+    border-radius: var(--radio) var(--radio) 0 0;
+    box-shadow: var(--sombra-hoja);
+    /* La hoja inferior no lleva el fundido ni esconde la barra (eso es del panel lateral de PC) */
+    mask-image: none; scrollbar-width: auto; scroll-padding-block: 0;
+  }
+  .cajon::-webkit-scrollbar { display: initial; }
+  .fondo-hoja { display: block; position: fixed; inset: 0; z-index: 25; background: var(--velo-hoja); }
+  .fondo-hoja[hidden] { display: none; }
+  /* La notificación ocupa el ancho de la pantalla (centrada con left: 50% solo tendría la mitad y, con el texto
+     grande, saldría estrecha y muy alta) y va justo encima de la barra inferior */
+  .notificacion {
+    left: 16px; right: 16px; transform: none; max-width: none;
+    bottom: calc(var(--alto-barra-inferior, 64px) + 16px + var(--alto-barra-sincronizacion, 0px));
+  }
+  /* La barra de progreso, igual: a lo ancho y encima de la barra inferior */
+  .barra-sincronizacion { left: 16px; right: 16px; width: auto; transform: none; bottom: calc(var(--alto-barra-inferior, 64px) + 16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

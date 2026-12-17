@@ -1,0 +1,11 @@
+/* ===== Página Ajustes ===== */
+/* Enlace editable con su botón «Abrir» al lado; si no cabe, el botón baja */
+.campo-con-boton { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.campo-con-boton input { flex: 1 1 16em; width: auto; min-width: 0; }
+.formulario-ajustes { gap: 18px; }
+.ajuste { max-width: none; }
+/* Campo, unidad y «Valor por defecto» en una fila; en móvil bajan si no caben */
+.ajuste-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.ajuste-fila input[type="number"] { width: 7em; }
+.ajuste-fila input[type="text"] { width: 7em; }
+.ajuste-fila select { width: auto; min-width: 10em; }

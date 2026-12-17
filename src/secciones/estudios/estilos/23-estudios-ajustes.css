@@ -1,0 +1,26 @@
+/* ===== Ajustes de Estudios: reglas de tipo y evaluable, y asignaturas =====
+   Los pinta Estudios en Ajustes (31-pagina-ajustes-reglas.js y 34-pagina-ajustes-asignaturas.js). Eran el final
+   de 22-ajustes.css (núcleo); el número 23 las deja justo después, en el mismo orden. */
+/* Reglas de tipo y evaluable: una tarjeta interior por regla */
+.lista-reglas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tarjeta .lista-reglas { padding-left: 0; }
+.regla {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 0;
+  padding: 10px 12px; border: var(--ancho) solid var(--linea); border-radius: var(--radio-boton);
+}
+.regla-numero { flex-basis: 100%; font-size: 0.8125rem; font-weight: 600; color: var(--apagado); }
+.regla .campo { flex: 1 1 200px; max-width: none; }
+.regla .error-campo { flex-basis: 100%; }
+.resultado-prueba { font-weight: 600; color: var(--azul-texto); min-height: 1.5em; }
+/* Asignaturas: una fila por asignatura con sus nombres y, a la derecha, «Editar» y «Quitar» (en móvil bajan si no caben) */
+.lista-asignaturas-ajustes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.tarjeta .lista-asignaturas-ajustes { padding-left: 0; }
+.tarjeta .lista-asignaturas-ajustes li { margin: 0; }
+.fila-asignatura-ajustes {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding: 10px 0; border-top: var(--ancho) solid var(--linea);
+}
+.fila-asignatura-ajustes:first-child { border-top: 0; }
+.fila-asignatura-ajustes-texto { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.fila-asignatura-ajustes-texto .apagado { font-size: 0.875rem; }
+.fila-asignatura-ajustes .formulario-asignatura { flex-basis: 100%; }

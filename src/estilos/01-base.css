@@ -1,0 +1,253 @@
+/* ===== Tokens (DESIGN.md · DESIGN-colores.md) =====
+   Dos temas (moderno, informatico) x dos modos (claro, oscuro). Los atributos data-tema y data-modo de <html> los pone
+   el ajuste «Tema»/«Modo» (9c). Sin atributos se ve Moderno, con el modo según prefers-color-scheme.
+   Los componentes solo usan var(--token): ningún color, radio ni sombra va suelto fuera de este archivo. */
+
+/* --- Medidas del panel que no cambian con el tema --- */
+:root {
+  --toque: 44px;
+  --ancho-cajon: 360px;
+  --ancho-barra-lateral: 208px;      /* Barra de navegación de la izquierda (PC) */
+  --ancho-marca-pagina: 4px;         /* Barra de color de la página activa (a la izquierda en PC, arriba en móvil) */
+  --alto-barra-superior-movil: 56px; /* Barra superior (móvil): marca, Sincronizar, Copia, cajón y «Más» */
+  --alto-barra-paginas-movil: 60px;  /* Barra inferior (móvil): las cuatro páginas */
+  --hueco-subpestanas: 4px;          /* Separación entre las subpestañas */
+  --grosor-subrayado: 3px;           /* Subrayado de la subpestaña activa */
+  --ancho-pestana-cajon: 48px;       /* Pestaña del cajón cerrado (PC) */
+  --alto-fundido-cajon: 40px;        /* Fundido del panel lateral cuando queda más contenido (PC) */
+  --ancho-asa-cajon: 16px;           /* Franja que se arrastra para cambiar la anchura del panel (PC) */
+  --margen-lateral-contenido: 28px;
+  --escala: 1;                       /* Tamaño del texto de este dispositivo (1 = 100 %); lo cambia 32-tamano-texto.js */
+  --velo: rgba(0, 0, 0, .6);         /* Fondo tras el diálogo */
+  --velo-hoja: rgba(0, 0, 0, .5);    /* Fondo tras la hoja inferior (móvil) */
+}
+
+/* --- Forma: Moderno (también sin atributos) --- */
+:root, [data-tema="moderno"] {
+  --fuente: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fuente-titulo: var(--fuente);
+  --tam-base: 1rem;
+  --tam-h1: 1.75rem;
+  --peso-titulo: 600;
+  --ancho: 1px;
+  --radio: 16px;
+  --radio-boton: 10px;
+  --radio-chip: 999px;
+  --radio-caja: 7px;
+  --radio-barra: 6px;
+  --mover-hover: translateY(-1px);
+  --franja: 4px;
+  --prefijo: '';
+  --activo-izq: '';
+  --chip-izq: '';
+  --chip-der: '';
+  --chip-borde: var(--ancho) solid var(--contorno);
+  --trazo-barra: 0;
+  --ver-punto: inline-block;
+  --borde-primario: var(--naranja-texto);
+  --separacion: 24px;
+  --separacion-movil: 20px;
+  --anim-tarjeta: aparecer .5s ease-out both;
+  --anim-barra: crecer .7s ease-out both;
+  --escalon: 70ms;
+}
+
+/* --- Forma: Informático (terminal: sin radio ni sombra) --- */
+[data-tema="informatico"] {
+  --fuente: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  --fuente-titulo: var(--fuente);
+  --tam-base: 0.9375rem;
+  --tam-h1: 1.5rem;
+  --peso-titulo: 700;
+  --ancho: 1px;
+  --radio: 0;
+  --radio-boton: 0;
+  --radio-chip: 0;
+  --radio-caja: 0;
+  --radio-barra: 0;
+  --mover-hover: none;
+  --franja: 0;
+  --prefijo: '> ';
+  --activo-izq: '> ';
+  --chip-izq: '[';
+  --chip-der: ']';
+  --chip-borde: none;
+  --trazo-barra: 0;
+  --ver-punto: none;
+  --borde-primario: var(--naranja);
+  --separacion: 24px;
+  --separacion-movil: 20px;
+  --anim-tarjeta: encender .5s steps(6) both;
+  --anim-barra: crecer .5s steps(8) both;
+  --escalon: 120ms;
+}
+
+/* --- Color: Moderno oscuro (base sin atributos) --- */
+:root, [data-tema="moderno"][data-modo="oscuro"] {
+  color-scheme: dark;
+  --fondo: #14172B; --superficie: #1D2140; --interior: #262B52; --linea: #333A68; --contorno: #7C86C0;
+  --texto: #ECEEFB; --apagado: #A6ADD6; --foco: #FFD866;
+  --naranja: #E3A07A; --naranja-sobre: #1D2140; --naranja-texto: #E3A07A;
+  --azul-texto: #A9C4FF; --verde-texto: #9BE3B5; --rojo-texto: #FF9EAD;
+  --naranja-suave: #3B2B2E; --azul-suave: #25305A; --verde-suave: #1F3A38; --rojo-suave: #402634;
+  --sec-hoy: #6FDCCB; --sec-estudios: #B9A6FF; --sec-proyectos: #35C8F2; --sec-hogar: #FF6EC7;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .4);
+  --sombra-boton: 0 1px 2px rgba(0, 0, 0, .4);
+  --sombra-boton-hover: 0 4px 12px rgba(0, 0, 0, .45);
+  --sombra-flotante: 0 8px 24px rgba(0, 0, 0, .45);
+  --sombra-hoja: 0 -8px 24px rgba(0, 0, 0, .45);
+}
+
+/* --- Color: Moderno claro --- */
+[data-tema="moderno"][data-modo="claro"] {
+  color-scheme: light;
+  --fondo: #EEF1FB; --superficie: #FFFFFF; --interior: #E8ECF9; --linea: #DDE2F3; --contorno: #6B76A3;
+  --texto: #1E2340; --apagado: #4F587D; --foco: #3A3AD6;
+  --naranja: #FFB88C; --naranja-sobre: #1E2340; --naranja-texto: #A34614;
+  --azul-texto: #2F4FB5; --verde-texto: #1B7045; --rojo-texto: #B42347;
+  --naranja-suave: #FFE6D5; --azul-suave: #DFE8FF; --verde-suave: #D8F3E3; --rojo-suave: #FFDFE6;
+  --sec-hoy: #0E8C7A; --sec-estudios: #7B5CE0; --sec-proyectos: #1C8FD6; --sec-hogar: #E0409A;
+  --sombra: 0 1px 2px rgba(30, 35, 64, .06), 0 8px 24px rgba(30, 35, 64, .08);
+  --sombra-boton: 0 1px 2px rgba(30, 35, 64, .12);
+  --sombra-boton-hover: 0 4px 12px rgba(30, 35, 64, .16);
+  --sombra-flotante: 0 8px 24px rgba(30, 35, 64, .18);
+  --sombra-hoja: 0 -8px 24px rgba(30, 35, 64, .18);
+}
+/* Sin atributos y con el sistema en claro: el mismo juego que Moderno claro (CSS no permite compartir el bloque) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-tema]):not([data-modo]) {
+    color-scheme: light;
+    --fondo: #EEF1FB; --superficie: #FFFFFF; --interior: #E8ECF9; --linea: #DDE2F3; --contorno: #6B76A3;
+    --texto: #1E2340; --apagado: #4F587D; --foco: #3A3AD6;
+    --naranja: #FFB88C; --naranja-sobre: #1E2340; --naranja-texto: #A34614;
+    --azul-texto: #2F4FB5; --verde-texto: #1B7045; --rojo-texto: #B42347;
+    --naranja-suave: #FFE6D5; --azul-suave: #DFE8FF; --verde-suave: #D8F3E3; --rojo-suave: #FFDFE6;
+    --sec-hoy: #0E8C7A; --sec-estudios: #7B5CE0; --sec-proyectos: #1C8FD6; --sec-hogar: #E0409A;
+    --sombra: 0 1px 2px rgba(30, 35, 64, .06), 0 8px 24px rgba(30, 35, 64, .08);
+    --sombra-boton: 0 1px 2px rgba(30, 35, 64, .12);
+    --sombra-boton-hover: 0 4px 12px rgba(30, 35, 64, .16);
+    --sombra-flotante: 0 8px 24px rgba(30, 35, 64, .18);
+    --sombra-hoja: 0 -8px 24px rgba(30, 35, 64, .18);
+  }
+}
+
+/* --- Color: Informático oscuro (marco blanco, naranja = ámbar) --- */
+[data-tema="informatico"][data-modo="oscuro"] {
+  color-scheme: dark;
+  --fondo: #000000; --superficie: #000000; --interior: #0E140E; --linea: #EDEDED; --contorno: #8A8A8A;
+  --texto: #D4F7CB; --apagado: #8DAF88; --foco: #00E5FF;
+  --naranja: #FFB000; --naranja-sobre: #000000; --naranja-texto: #FFB000;
+  --azul-texto: #6CB6FF; --verde-texto: #3DDC57; --rojo-texto: #FF6B63;
+  --naranja-suave: #2B2100; --azul-suave: #0A2233; --verde-suave: #0C2A12; --rojo-suave: #330F0D;
+  --sec-hoy: #4FE3C1; --sec-estudios: #C0A8FF; --sec-proyectos: #35C8F2; --sec-hogar: #FF6EC7;
+  --sombra: none; --sombra-boton: none; --sombra-boton-hover: none; --sombra-flotante: none; --sombra-hoja: none;
+}
+
+/* --- Color: Informático claro (marco negro, naranja = ocre) --- */
+[data-tema="informatico"][data-modo="claro"] {
+  color-scheme: light;
+  --fondo: #F2F4F0; --superficie: #FFFFFF; --interior: #E6EBE1; --linea: #1B1B1B; --contorno: #5E6E5A;
+  --texto: #0F1A0F; --apagado: #44513F; --foco: #0050C8;
+  --naranja: #7F5200; --naranja-sobre: #FFFFFF; --naranja-texto: #7F5200;
+  --azul-texto: #0B4F8A; --verde-texto: #0D6B1F; --rojo-texto: #B3141A;
+  --naranja-suave: #FFF1BF; --azul-suave: #DCEBFA; --verde-suave: #DDF3D8; --rojo-suave: #FBE0DE;
+  --sec-hoy: #00705F; --sec-estudios: #5B3FC4; --sec-proyectos: #1C8FD6; --sec-hogar: #E0409A;
+  --sombra: none; --sombra-boton: none; --sombra-boton-hover: none; --sombra-flotante: none; --sombra-hoja: none;
+}
+
+/* --- Derivados: se calculan de los colores del juego activo, así no hay que repetirlos en los cuatro --- */
+:root {
+  --texto-titulo: var(--texto);      /* «Mi panel»: el título de la cabecera */
+  --azul: var(--azul-texto);         /* Relleno de puntos y barras de información */
+  --verde: var(--verde-texto);       /* Relleno de barras de «hecho» */
+  --rojo: var(--rojo-texto);
+  --naranja-borde: color-mix(in srgb, var(--naranja-texto) 55%, var(--superficie));
+  --azul-borde: color-mix(in srgb, var(--azul-texto) 55%, var(--superficie));
+  --verde-borde: color-mix(in srgb, var(--verde-texto) 55%, var(--superficie));
+  --rojo-borde: color-mix(in srgb, var(--rojo-texto) 55%, var(--superficie));
+  --naranja-hover: color-mix(in srgb, var(--naranja) 85%, var(--texto));
+  --azul-suave-hover: color-mix(in srgb, var(--azul-suave) 80%, var(--azul-texto));
+  --azul-enlace-hover: color-mix(in srgb, var(--azul-texto) 70%, var(--texto));
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+/* El atributo hidden debe ocultar siempre, aunque la clase del elemento le ponga display: flex */
+[hidden] { display: none !important; }
+/* Al enfocar o saltar a algo, el navegador lo deja por debajo de la barra superior y por encima de la inferior (las dos
+   solo existen en móvil; en PC la barra lateral no tapa nada y valen 0), no tapado por ellas. Los mide 12-cabecera.js. */
+/* Tamaño del texto (M-04): todos los font-size van en rem, que es «veces el tamaño de letra de html».
+   Así basta con cambiar --escala para agrandar o achicar todo el texto a la vez (y se respeta además el tamaño
+   de letra que tenga puesto el navegador). Solo cambia el texto: márgenes, anchos y los 44 px de toque siguen en px.
+   Equivalencias al 100 %: 0.75rem = 12 px · 0.8125rem = 13 px · 0.875rem = 14 px · 0.9375rem = 15 px · 1rem = 16 px
+   · 1.125rem = 18 px · 1.25rem = 20 px · 1.375rem = 22 px · 1.5rem = 24 px · 1.875rem = 30 px. */
+html {
+  font-size: calc(100% * var(--escala));
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--alto-cabecera-fija, 0px) + 8px);
+  scroll-padding-bottom: calc(var(--alto-barra-inferior, 0px) + 8px);
+}
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: var(--tam-base);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+a { color: var(--azul-texto); }
+a:hover { color: var(--azul-enlace-hover); }
+h1, h2, h3 { margin: 0; line-height: 1.2; font-family: var(--fuente-titulo); }
+h1 { font-size: var(--tam-h1); font-weight: var(--peso-titulo); }
+h2 { font-size: 1.25rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+/* Oculto a la vista, pero lo lee el lector de pantalla. Una tabla no respeta width ni overflow: para ocultar
+   una tabla se mete dentro de un div con esta clase (si no, con el texto grande, ensancha la página). */
+.solo-lector {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.apagado { color: var(--apagado); }
+.icono { flex: 0 0 auto; }
+
+/* ===== Color de sección (--sec) y animación de entrada =====
+   --sec = dónde estoy: lo fija la página pintada (data-pagina de #contenido, 13-paginas.js) y cada enlace del menú.
+   Páginas sin color propio (Ajustes) usan --linea. La entrada solo ocurre al cambiar de página (clase «entrando»);
+   cómo se mueve lo decide cada tema con --anim-tarjeta y --anim-barra. */
+#contenido { --sec: var(--linea); }
+#contenido[data-pagina="hoy"], .menu-principal a[data-pagina="hoy"] { --sec: var(--sec-hoy); }
+#contenido[data-pagina="estudios"], .menu-principal a[data-pagina="estudios"] { --sec: var(--sec-estudios); }
+#contenido[data-pagina="proyectos"], .menu-principal a[data-pagina="proyectos"] { --sec: var(--sec-proyectos); }
+#contenido[data-pagina="hogar"], .menu-principal a[data-pagina="hogar"] { --sec: var(--sec-hogar); }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } }
+@keyframes encender { 0% { opacity: 0; } 40% { opacity: 1; } 55% { opacity: .5; } 70% { opacity: 1; } }
+/* Las barras parten de tamaño 0 en su eje: --barra-inicio lo da cada tipo de barra (vertical u horizontal) */
+@keyframes crecer { from { transform: var(--barra-inicio, scaleY(0)); } }
+/* Sin movimiento: ninguna animación y las barras con su tamaño final desde el primer momento */
+@media (prefers-reduced-motion: reduce) {
+  #contenido.entrando * { animation: none !important; }
+}
+
+/* ===== Botones ===== */
+.boton {
+  font: inherit; font-size: 0.9375rem; font-weight: 600;
+  min-height: var(--toque); padding: 0 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: var(--radio-boton);
+  border: var(--ancho) solid var(--contorno);
+  background: var(--superficie); color: var(--texto);
+  box-shadow: var(--sombra-boton);
+  cursor: pointer; text-decoration: none;
+}
+.boton:hover { background: var(--interior); color: var(--texto); box-shadow: var(--sombra-boton-hover); transform: var(--mover-hover); }
+.boton-primario { background: var(--naranja); border-color: var(--borde-primario); color: var(--naranja-sobre); }
+.boton-primario:hover { background: var(--naranja-hover); color: var(--naranja-sobre); }
+.boton-info { background: var(--azul-suave); border-color: var(--azul-borde); color: var(--azul-texto); }
+.boton-info:hover { background: var(--azul-suave-hover); color: var(--azul-texto); }
+.boton[aria-disabled="true"], .boton[aria-disabled="true"]:hover {
+  background: var(--interior); color: var(--apagado); box-shadow: none; transform: none;
+  border-style: dashed; /* se distingue por el borde discontinuo, no por opacity (bajaría el contraste) */
+}
+

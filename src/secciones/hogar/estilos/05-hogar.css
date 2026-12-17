@@ -1,0 +1,101 @@
+/* ===== Página Hogar ===== */
+/* Menú: una fila por día con comida y cena; en móvil, una columna */
+.navegacion-semana { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.navegacion-semana-texto { font-weight: 600; flex: 1 1 auto; text-align: center; }
+.menu-cabecera, .menu-dia { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 8px; align-items: start; }
+.menu-cabecera { font-size: 0.8125rem; font-weight: 600; color: var(--apagado); }
+.menu-semana { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.tarjeta .menu-semana { padding-left: 0; }
+.tarjeta .menu-semana > li { margin: 0; }
+.menu-dia { padding: 8px 0; border-top: var(--ancho) solid var(--linea); }
+.menu-dia-nombre { font-weight: 600; padding-top: 10px; }
+.menu-dia.es-hoy .menu-dia-nombre { text-decoration: underline; text-underline-offset: 4px; }
+.casilla-menu { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+/* Si el desplegable no llega al ancho legible, «Ingredientes» baja a otra línea en vez de cortar el nombre del plato */
+.casilla-menu-fila { --ancho-legible-plato: 16ch; display: flex; flex-wrap: wrap; gap: 6px; }
+.casilla-menu select {
+  flex: 1 1 var(--ancho-legible-plato); min-width: 0; font: inherit; font-size: 0.9375rem; min-height: var(--toque); padding: 0 10px;
+  background: var(--interior); color: var(--texto); border: var(--ancho) solid var(--contorno); border-radius: var(--radio-boton);
+}
+/* Nombre «Comida»/«Cena» encima de cada hueco: solo en móvil, donde no hay cabecera de columnas */
+.casilla-menu-etiqueta { display: none; font-size: 0.8125rem; color: var(--apagado); }
+.etiqueta-nuevo { font-size: 0.8125rem; font-weight: 600; color: var(--azul-texto); }
+.avisos-platos-nuevos { display: flex; flex-direction: column; gap: 8px; }
+.aviso-plato-nuevo {
+  display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: var(--radio-boton);
+  background: var(--azul-suave); border: var(--ancho) solid var(--azul-borde);
+}
+.aviso-plato-nuevo p { margin: 0; }
+/* Panel de ingredientes */
+.panel-ingredientes {
+  display: flex; flex-direction: column; gap: 10px; padding: 12px 14px;
+  background: var(--fondo); border: var(--ancho) solid var(--linea); border-radius: var(--radio-caja);
+}
+.panel-ingredientes p { margin: 0; }
+.panel-ingredientes-titulo { font-weight: 600; }
+.chips-ingredientes { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-ingrediente {
+  font: inherit; font-size: 0.875rem; min-height: var(--toque); padding: 0 12px;
+  display: inline-flex; align-items: center; gap: 6px; border-radius: var(--radio-chip); cursor: pointer;
+  border: var(--ancho) solid var(--azul-borde); background: var(--azul-suave); color: var(--azul-texto);
+}
+/* Ya en la lista: verde con marca y el texto «en la lista» (no solo color) */
+.chip-ingrediente.en-lista { border-color: var(--verde-borde); background: var(--verde-suave); color: var(--verde-texto); cursor: default; }
+.chip-ingrediente.quitar { border-color: var(--contorno); background: var(--superficie); color: var(--texto); }
+/* Lista de la compra */
+.lista-compra { list-style: none; margin: 0; padding: 0; }
+.tarjeta .lista-compra { padding-left: 0; }
+.fila-compra { display: flex; align-items: center; gap: 8px; border-top: var(--ancho) solid var(--linea); margin: 0; }
+.tarjeta .fila-compra { margin: 0; }
+.fila-compra .casilla { flex: 1 1 auto; padding: 10px 0; }
+/* Marcado: tachado además de la casilla */
+.fila-compra .casilla.marcado span { text-decoration: line-through; color: var(--apagado); }
+.copia-manual { display: flex; flex-direction: column; gap: 8px; }
+.copia-manual textarea {
+  font: inherit; width: 100%; padding: 10px 12px; resize: vertical;
+  background: var(--interior); color: var(--texto); border: var(--ancho) solid var(--contorno); border-radius: var(--radio-boton);
+}
+/* Mis platos */
+.lista-platos { display: flex; flex-wrap: wrap; gap: 8px; }
+.boton-plato {
+  font: inherit; font-size: 0.875rem; min-height: var(--toque); padding: 0 14px; cursor: pointer;
+  border-radius: var(--radio-chip); border: var(--ancho) solid var(--contorno); background: var(--superficie); color: var(--texto);
+}
+.boton-plato[aria-expanded="true"] { border-color: var(--texto); background: var(--interior); font-weight: 700; }
+.plato-abierto { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.plato-abierto .panel-ingredientes { align-self: stretch; }
+.platos-retirados summary { color: var(--apagado); }
+.platos-retirados ul { list-style: none; padding: 0; margin: 0; }
+.platos-retirados li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; }
+.acciones-plato-retirado { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Fila recién borrada: aviso azul (información) con su «Deshacer» ahí mismo */
+.platos-retirados li.plato-borrado { padding: 4px 8px 4px 12px; border-left: 4px solid var(--azul-borde); background: var(--azul-suave); border-radius: var(--radio-boton); }
+.plato-borrado .boton { border: var(--ancho) solid var(--azul-borde); }
+
+/* Balance del mes */
+.cifras-balance { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.cifras-balance > div { flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: var(--radio-boton); background: var(--interior); }
+.cifras-balance dt { font-size: 0.875rem; color: var(--apagado); }
+.cifras-balance dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.cifra-prevista { font-size: 0.8125rem; color: var(--azul-texto); }
+.fila-movimiento { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 0; border-top: var(--ancho) solid var(--linea); }
+/* Primera línea: concepto y detalles; segunda: casilla, importe (a la derecha) y «Editar» */
+.fila-movimiento .importe { margin-left: auto; }
+/* En «Movimientos del mes» no hay casilla ni «Editar»: el importe cabe en la misma línea */
+.fila-movimiento.compacta .fila-movimiento-texto { flex-basis: 160px; }
+.fila-movimiento.editando { display: block; }
+.casilla-movimiento { padding-top: 0; align-items: center; font-size: 0.875rem; }
+.total-movimientos { display: flex; justify-content: space-between; gap: 8px; border-top: var(--ancho) solid var(--contorno); padding-top: 8px; }
+/* Disponible para variables: verde normal; naranja desde el 80 % y al pasarse (con icono y texto) */
+.disponible { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; }
+.barra-disponible { height: 12px; border-radius: var(--radio-barra); background: var(--interior); overflow: hidden; }
+.barra-disponible > span { display: block; height: 100%; background: var(--verde); }
+/* Entrada: crece a lo ancho desde la izquierda (la animación y --barra-inicio vienen de 01-base.css y 04-comun.css) */
+.barra-disponible > span { --barra-inicio: scaleX(0); transform-origin: left; border: var(--trazo-barra) solid var(--texto); }
+#contenido.entrando .barra-disponible > span { animation: var(--anim-barra); animation-delay: calc(var(--n, 0) * var(--escalon)); }
+.disponible.estado-cerca .barra-disponible > span, .disponible.estado-pasado .barra-disponible > span { background: var(--naranja); }
+.disponible.estado-cerca .disponible-estado, .disponible.estado-pasado .disponible-estado { color: var(--naranja-texto); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+/* Gasto por categoría (las filas y barras, en 04-comun.css: también las usa Estudios) */
+.fila-categoria-comparacion { grid-column: 1 / -1; font-size: 0.8125rem; }
+.formulario-movimiento { border-top: var(--ancho) solid var(--linea); padding-top: 12px; }
+

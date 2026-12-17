@@ -1,0 +1,42 @@
+/* ===== Formularios ===== */
+.formulario { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.campo { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 560px; }
+.campo label { font-weight: 600; }
+.campo .ayuda { font-size: 0.8125rem; color: var(--apagado); }
+.campo input {
+  font: inherit; min-height: var(--toque); padding: 0 12px; width: 100%;
+  background: var(--interior); color: var(--texto);
+  border: var(--ancho) solid var(--contorno); border-radius: var(--radio-boton);
+}
+.campo input[aria-invalid="true"] { border-color: var(--naranja); }
+.campo select {
+  font: inherit; min-height: var(--toque); padding: 0 12px; width: 100%;
+  background: var(--interior); color: var(--texto);
+  border: var(--ancho) solid var(--contorno); border-radius: var(--radio-boton);
+}
+.campo textarea {
+  font: inherit; width: 100%; padding: 10px 12px; resize: vertical;
+  background: var(--interior); color: var(--texto); border: var(--ancho) solid var(--contorno); border-radius: var(--radio-boton);
+}
+.campo .ayuda, .casilla .ayuda { display: block; font-size: 0.8125rem; color: var(--apagado); margin: 0; font-weight: 400; }
+.error-campo { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--naranja-texto); }
+.campos-en-linea { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+.campos-en-linea .campo { flex: 1 1 120px; }
+.campos-en-linea .error-campo { flex-basis: 100%; }
+/* Casilla con su texto: toda la fila se puede pulsar (objetivo táctil de 44 px) */
+.casilla { display: flex; align-items: flex-start; gap: 10px; min-height: var(--toque); padding-top: 10px; cursor: pointer; }
+.casilla input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--verde); flex: 0 0 auto; }
+/* Grupo de opciones con aspecto de botones (son radios por dentro, accesibles con teclado) */
+.grupo-opciones { border: 0; margin: 0; padding: 0; min-width: 0; }
+.grupo-opciones legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.grupo-opciones details { width: 100%; }
+.opciones-chip { display: flex; flex-wrap: wrap; gap: 6px; }
+.opciones-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opciones-chip span {
+  display: inline-flex; align-items: center; min-height: var(--toque); padding: 0 12px;
+  border-radius: var(--radio-boton); border: var(--ancho) solid var(--contorno);
+  background: var(--superficie); font-size: 0.875rem; cursor: pointer;
+}
+.opciones-chip input:checked + span { border-color: var(--texto); background: var(--interior); font-weight: 700; }
+.opciones-chip input:focus-visible + span { outline: 3px solid var(--azul-texto); outline-offset: 2px; }
+

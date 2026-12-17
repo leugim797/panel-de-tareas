@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* INCLUIR: estilos */
+</style>
+<script>
+/* Tema y modo antes de pintar: sin esto, el primer pintado sale con el tema por defecto y parpadea hasta que carga
+   34-tema-y-modo.js (que sigue siendo quien los aplica y los cambia). Solo copia lo mínimo: leer las dos claves. */
+(function () {
+  try {
+    var raiz = document.documentElement, guardado = localStorage;
+    var tema = guardado.getItem('panel-dispositivo:tema'), modo = guardado.getItem('panel-dispositivo:modo');
+    raiz.dataset.tema = tema === 'informatico' ? 'informatico' : 'moderno';
+    raiz.dataset.modo = modo === 'claro' || modo === 'oscuro' ? modo
+      : (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+  } catch (error) { /* Sin localStorage: lo aplica 34-tema-y-modo.js al cargar */ }
+})();
+</script>
+</head>
+<body>
+
+<!-- Navegación (Etapa 7c): barra lateral de 208 px en PC. En móvil (≤ 760 px) es una barra superior con Sincronizar,
+     Copia de seguridad, «Calendario y tareas» y «Más»; las cuatro páginas (.menu-principal) pasan a una barra fija abajo. -->
+<header class="cabecera">
+  <div class="marca">Mi panel</div>
+  <nav class="menu-principal" aria-label="Páginas"><!-- Un enlace por sección: lo pone pintarMenuSecciones (12-cabecera.js) al arrancar --></nav>
+  <!-- Siempre a la vista, abajo en la barra lateral: fuentes, copia de seguridad, Ajustes y tamaño del texto -->
+  <div class="herramientas" role="group" aria-label="Fuentes, copia de seguridad, ajustes y tamaño del texto">
+    <div class="estado-sync" id="estado-sync">
+      <span class="punto" id="punto-sync" aria-hidden="true"></span>
+      <span class="texto-sync" id="texto-sync">Excel sin conectar</span>
+      <button type="button" class="boton boton-info" id="boton-sincronizar" aria-label="Sincronizar ahora" title="Sincronizar ahora" aria-describedby="texto-sync">
+        <svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></svg>
+        <span class="texto-boton">Sincronizar ahora</span>
+      </button>
+    </div>
+    <details class="desplegable" id="menu-copia">
+      <summary class="boton" aria-label="Copia de seguridad" title="Copia de seguridad">
+        <svg class="icono icono-descarga" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+        <svg class="icono icono-aviso" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg>
+        <span class="texto-boton">
+          <span>Copia de seguridad</span>
+          <span class="texto-copia" id="texto-copia">Última copia: nunca</span>
+        </span>
+        <span class="insignia-copia" aria-hidden="true">!</span>
+      </summary>
+      <div class="desplegable-panel">
+        <p class="nota texto-copia-panel" id="texto-copia-panel"></p>
+        <button type="button" data-accion="exportar">Descargar copia (.json, con resumen)</button>
+        <button type="button" data-accion="importar">Importar copia…</button>
+        <div class="separador" role="presentation"></div>
+        <button type="button" data-accion="cargar-ejemplo">Cargar ejemplo</button>
+        <button type="button" data-accion="borrar">Borrar todos los datos…</button>
+        <p class="nota">El navegador guarda la copia en Descargas. Muévela a la carpeta «Copias del panel».</p>
+      </div>
+    </details>
+    <!-- Ajustes y A− A+: en PC siempre a la vista; en móvil se abren con «Más» (alternarMenuMas, 12-cabecera.js) -->
+    <div class="panel-mas" id="panel-mas">
+      <a class="enlace-ajustes" href="#ajustes" data-pagina="ajustes" id="enlace-ajustes">
+        <svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        <span>Ajustes</span>
+      </a>
+      <!-- Tamaño del texto de este dispositivo (32-tamano-texto.js pone el nombre con el tamaño actual) -->
+      <div class="tamano-texto" role="group" aria-label="Tamaño del texto">
+        <button type="button" class="boton" id="texto-menor" data-accion="texto-menor"><span aria-hidden="true">A−</span></button>
+        <button type="button" class="boton" id="texto-mayor" data-accion="texto-mayor"><span aria-hidden="true">A+</span></button>
+      </div>
+    </div>
+  </div>
+  <!-- Solo móvil: abre el cajón como hoja inferior, y «Más» (Ajustes y tamaño del texto) -->
+  <button type="button" class="boton boton-barra-movil" id="abrir-hoja" aria-controls="cajon" aria-expanded="false" title="Calendario y tareas">
+    <svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <span class="solo-lector">Calendario y tareas</span>
+    <span class="contador" data-contador-pendientes></span>
+  </button>
+  <button type="button" class="boton boton-barra-movil" id="boton-mas" data-accion="alternar-mas" aria-controls="panel-mas" aria-expanded="false" title="Más">
+    <svg class="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+    <span class="solo-lector">Más</span>
+  </button>
+</header>
+
+<div class="disposicion">
+  <main id="contenido" tabindex="-1"></main>
+
+  <!-- Asa para cambiar la anchura del panel (PC). 33-ancho-cajon.js la mueve con el ratón y el teclado -->
+  <div class="asa-cajon" id="asa-cajon" role="separator" aria-orientation="vertical" tabindex="0"
+    aria-controls="cajon" aria-label="Anchura del panel Calendario y tareas" title="Arrastra para cambiar la anchura del panel"></div>
+
+  <aside class="cajon" id="cajon" aria-labelledby="cajon-titulo" hidden>
+    <div class="cajon-cabecera">
+      <h2 id="cajon-titulo" tabindex="-1">Calendario y tareas</h2>
+      <button type="button" class="boton" id="cerrar-cajon">Cerrar</button>
+    </div>
+    <section class="cajon-seccion" id="calendario-cajon" aria-labelledby="titulo-calendario">
+      <div class="calendario-cabecera">
+        <button type="button" class="boton boton-icono" data-accion="mes-anterior" aria-label="Mes anterior" aria-keyshortcuts="ArrowLeft" title="Mes anterior (flecha izquierda)">‹</button>
+        <h3 id="titulo-calendario" aria-live="polite"></h3>
+        <button type="button" class="boton boton-icono" data-accion="mes-siguiente" aria-label="Mes siguiente" aria-keyshortcuts="ArrowRight" title="Mes siguiente (flecha derecha)">›</button>
+        <button type="button" class="boton" data-accion="mes-actual">Hoy</button>
+      </div>
+      <table class="calendario-tabla">
+        <caption class="solo-lector">Pulsa un día para ver solo sus pendientes</caption>
+        <thead><tr id="calendario-dias-semana"></tr></thead>
+        <tbody id="calendario-dias"></tbody>
+      </table>
+      <div class="leyenda">
+        <span><span class="senal senal-examen" aria-hidden="true"></span>Examen</span>
+        <span><span class="senal senal-fecha" aria-hidden="true"></span>Entrega o fecha</span>
+      </div>
+    </section>
+
+    <section class="cajon-seccion" aria-labelledby="titulo-pendientes">
+      <div class="cajon-seccion-cabecera">
+        <h3 id="titulo-pendientes" tabindex="-1">Pendientes</h3>
+        <span class="apagado" id="numero-pendientes"></span>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar pendientes" id="filtros-pendientes"></div>
+      <div class="filtro-dia" id="filtro-dia" hidden>
+        <span id="texto-filtro-dia"></span>
+        <button type="button" class="boton" data-accion="quitar-filtro-dia">Quitar filtro</button>
+      </div>
+      <ul class="lista-tareas" id="lista-pendientes" data-lista="pendientes"></ul>
+    </section>
+
+    <section class="cajon-seccion" aria-labelledby="titulo-nueva-tarea">
+      <h3 id="titulo-nueva-tarea">Nueva tarea</h3>
+      <form class="formulario" id="form-nueva-tarea" novalidate>
+        <div class="aviso-clasificar" id="aviso-clasificar" hidden>
+          <span>Clasificando una nota de la bandeja. Sale de la bandeja al añadir la tarea.</span>
+          <button type="button" class="boton" data-accion="cancelar-clasificar">Cancelar</button>
+        </div>
+        <div class="campo">
+          <label for="nueva-titulo">Título</label>
+          <input type="text" id="nueva-titulo" name="titulo" autocomplete="off" aria-describedby="error-nueva-titulo">
+          <p class="error-campo" id="error-nueva-titulo" data-error="titulo" hidden>Escribe un título para la tarea.</p>
+        </div>
+
+        <fieldset class="campo grupo-opciones">
+          <legend>Categoría</legend>
+          <div class="opciones-chip" id="opciones-categoria"></div>
+        </fieldset>
+
+        <label class="casilla">
+          <input type="checkbox" name="conFecha" id="nueva-con-fecha">
+          <span>Con fecha límite</span>
+        </label>
+        <div class="campo" id="campo-fecha" data-campo-fecha hidden>
+          <label for="nueva-fecha">Fecha límite</label>
+          <input type="date" id="nueva-fecha" name="fecha">
+        </div>
+
+        <div class="campo">
+          <label for="nueva-repetir">Repetir</label>
+          <select id="nueva-repetir" name="repetir" aria-describedby="ayuda-repetir"></select>
+          <p class="ayuda" id="ayuda-repetir">Al marcarla como hecha vuelve a salir, contando desde ese día. Si no tiene fecha, empieza hoy.</p>
+        </div>
+        <div class="campos-en-linea" id="campo-repetir-otro" data-campo-repetir-otro hidden>
+          <div class="campo">
+            <label for="nueva-repetir-cada">Cada</label>
+            <input type="number" id="nueva-repetir-cada" name="repetirCada" inputmode="numeric" aria-describedby="error-nueva-repetir">
+          </div>
+          <div class="campo">
+            <label for="nueva-repetir-unidad">Unidad</label>
+            <select id="nueva-repetir-unidad" name="repetirUnidad"></select>
+          </div>
+          <p class="error-campo" id="error-nueva-repetir" data-error="repetir" hidden></p>
+        </div>
+
+        <label class="casilla" id="campo-es-de-clase" data-campo-es-de-clase hidden>
+          <input type="checkbox" name="esDeClase">
+          <span>Es de clase: apuntar en el Excel
+            <span class="ayuda">Quedará «pendiente de apuntar» hasta que aparezca en el Excel.</span>
+          </span>
+        </label>
+
+        <button type="submit" class="boton boton-primario">Añadir tarea</button>
+      </form>
+    </section>
+  </aside>
+</div>
+
+<button type="button" class="pestana-cajon" id="pestana-cajon" aria-controls="cajon" aria-expanded="false" hidden>
+  <svg class="icono" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+  <span class="texto-vertical">Calendario y tareas</span>
+  <span class="contador" data-contador-pendientes></span>
+</button>
+
+<div class="fondo-hoja" id="fondo-hoja" hidden></div>
+
+<dialog id="dialogo" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+  <h2 id="dialogo-titulo"></h2>
+  <p id="dialogo-texto"></p>
+  <div class="dialogo-detalle" id="dialogo-detalle"></div>
+  <div class="dialogo-botones" id="dialogo-botones"></div>
+</dialog>
+
+<div class="barra-sincronizacion" id="barra-sincronizacion" hidden>
+  <div class="barra-sincronizacion-fila">
+    <span class="barra-sincronizacion-icono" id="barra-sincronizacion-icono" hidden></span>
+    <span class="barra-sincronizacion-texto" id="barra-sincronizacion-texto" aria-live="polite"></span>
+    <button type="button" class="boton" id="barra-sincronizacion-cerrar" hidden>Cerrar</button>
+  </div>
+  <div class="barra-sincronizacion-pista" id="barra-sincronizacion-progreso" role="progressbar" aria-labelledby="barra-sincronizacion-texto"
+    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="barra-sincronizacion-relleno" id="barra-sincronizacion-relleno"></div></div>
+</div>
+
+<div class="notificacion" id="notificacion" hidden>
+  <span id="notificacion-texto" role="status" aria-live="polite"></span>
+  <button type="button" class="boton" id="notificacion-accion" hidden></button>
+  <button type="button" class="boton boton-cerrar-aviso" id="notificacion-cerrar" aria-label="Cerrar aviso">×</button>
+</div>
+
+<label class="solo-lector" for="entrada-fichero">Elegir fichero</label>
+<input type="file" id="entrada-fichero" accept=".json,application/json" class="solo-lector" tabindex="-1">
+
+<!-- Datos de ejemplo incrustados: así «Cargar ejemplo» funciona también abriendo el fichero desde el disco (file://) -->
+<script type="application/json" id="datos-ejemplo">
+/* INCLUIR: ejemplo */
+</script>
+
+<script>
+/* INCLUIR: javascript */
+</script>
+</body>
+</html>

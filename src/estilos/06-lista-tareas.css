@@ -1,0 +1,26 @@
+/* ===== Lista de tareas ===== */
+.lista-tareas { list-style: none; margin: 0; padding: 0; }
+.fila-tarea { border-top: var(--ancho) solid var(--linea); }
+.fila-tarea .casilla { padding: 10px 0; }
+.fila-tarea-titulo { display: block; font-size: 0.9375rem; }
+.fila-tarea-detalles { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 0.8125rem; color: var(--apagado); }
+.fecha-tarea { color: var(--azul-texto); }
+/* Hecha: verde con marca de verificación (no solo color) */
+.fecha-hecha { color: var(--verde-texto); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+/* Vencida: rojo (con ⚠ y la palabra «Vencida», nunca solo color) sobre su fondo suave; en una línea (Hoy › Semana lo deshace: sus columnas son estrechas) */
+.fecha-vencida { color: var(--rojo-texto); background: var(--rojo-suave); padding: 0 6px; border-radius: var(--radio-chip); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+/* Atención que no es vencida (examen, por confirmar, inactivo…): naranja */
+.fecha-atencion { color: var(--naranja-texto); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+/* Categoría: chip neutro, nunca de color */
+.chip { display: inline-flex; align-items: center; padding: 0 8px; border-radius: var(--radio-chip); border: var(--chip-borde); color: var(--texto); font-size: 0.75rem; }
+.chip::before { content: var(--chip-izq); }
+.chip::after { content: var(--chip-der); }
+.lista-vacia { color: var(--apagado); font-size: 0.875rem; padding: 8px 0; border-top: var(--ancho) solid var(--linea); }
+
+/* Fila con botones (Editar, Borrar o Descartar, Recuperar): a la derecha del texto mientras quepan; si no
+   (cajón estrecho, móvil, texto grande), bajan juntos a una segunda línea, alineados a la derecha. Nunca empujan
+   la fila más allá de su ancho: sin scroll horizontal. */
+.fila-tarea.con-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+.fila-tarea.con-acciones .casilla { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; }
+.acciones-fila { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; padding-bottom: 6px; }
+.acciones-fila .boton { font-size: 0.875rem; }

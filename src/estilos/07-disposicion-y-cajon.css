@@ -1,0 +1,199 @@
+/* ===== Disposición: contenido + cajón derecho ===== */
+.disposicion { display: flex; align-items: stretch; min-height: calc(100vh - var(--alto-cabecera-fija, 0px)); }
+main {
+  flex: 1 1 640px; min-width: 0;
+  /* Sitio extra para lo fijo de abajo mientras se ve: el aviso (--alto-notificacion, 05-utilidades-interfaz.js) y la barra
+     de sincronización (--alto-barra-sincronizacion, 38). El aviso se apila sobre la barra, así que se suman sin repetir. */
+  padding: 32px var(--margen-lateral-contenido) calc(72px + var(--alto-notificacion, 0px) + var(--alto-barra-sincronizacion, 0px));
+  display: flex; flex-direction: column; gap: var(--separacion);
+}
+/* Con el cajón cerrado, la pestaña fija ocupa una franja a la derecha: el contenido le deja sitio
+   para que nada quede debajo de ella */
+.disposicion.cajon-cerrado main { padding-right: calc(var(--margen-lateral-contenido) + var(--ancho-pestana-cajon)); }
+.titulo-pagina { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.titulo-pagina .subtitulo { font-size: 0.875rem; color: var(--apagado); margin-top: 8px; }
+.tarjeta {
+  background: var(--superficie); border: var(--ancho) solid var(--linea); border-radius: var(--radio);
+  padding: 20px 24px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: var(--sombra);
+  position: relative;
+}
+/* Franja de sección arriba (0 de alto en Informático): cubre el borde de arriba y sigue la curva de las esquinas */
+.tarjeta::before {
+  content: ''; position: absolute; top: calc(-1 * var(--ancho)); left: calc(-1 * var(--ancho)); right: calc(-1 * var(--ancho));
+  height: var(--franja); border-radius: var(--radio) var(--radio) 0 0; background: var(--sec); pointer-events: none;
+}
+/* Prefijo del título («> » en Informático) y punto de sección (solo Moderno), los dos en el color de la sección */
+.tarjeta h2::before { content: var(--prefijo); color: var(--sec); }
+.tarjeta h2::after {
+  content: ''; display: var(--ver-punto); width: 10px; height: 10px; margin-left: 8px; border-radius: 50%;
+  background: var(--sec);
+}
+/* Entrada escalonada al cambiar de página: cada tarjeta espera su turno (--n) multiplicado por el escalón del tema */
+#contenido.entrando .tarjeta { animation: var(--anim-tarjeta); animation-delay: calc(var(--n, 0) * var(--escalon)); }
+.tarjeta p { margin: 0; }
+.tarjeta ul { margin: 0; padding-left: 20px; }
+.tarjeta li { margin: 4px 0; }
+.rejilla { display: flex; flex-wrap: wrap; gap: var(--separacion); }
+.rejilla > .tarjeta { flex: 1 1 300px; min-width: 0; }
+.etiqueta-etapa {
+  align-self: flex-start;
+  font-size: 0.8125rem; padding: 2px 10px; border-radius: var(--radio-chip);
+  background: var(--azul-suave); border: var(--ancho) solid var(--azul-borde); color: var(--azul-texto);
+}
+.aviso {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--naranja-suave); border: var(--ancho) solid var(--naranja-borde); border-radius: var(--radio);
+  padding: 14px 18px;
+}
+.aviso .icono { color: var(--naranja-texto); margin-top: 2px; }
+.aviso-contenido { display: flex; flex-direction: column; gap: 10px; }
+.aviso-contenido p { margin: 0; }
+.vacio { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; color: var(--apagado); }
+.vacio p { margin: 0; }
+.volver { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: var(--toque); }
+
+/* Cajón derecho */
+/* Alto del panel lateral (y de su asa): lo que queda de pantalla bajo la barra superior (en PC no hay: la navegación
+   va en la barra lateral y vale 0). Así el panel siempre acaba justo al final de la pantalla. */
+:root {
+  --alto-panel-lateral-respaldo: calc(100vh - var(--alto-cabecera-fija, 0px));
+  --alto-panel-lateral: calc(100dvh - var(--alto-cabecera-fija, 0px));
+}
+/* En PC el cajón se queda quieto arriba y se desplaza por su cuenta (M-01): mide lo que queda de pantalla
+   y tiene su propia barra. overscroll-behavior: contain evita que la rueda, al llegar al final del cajón, siga
+   moviendo la página. Con teclado también se desplaza: al llegar el foco a un botón de abajo, el cajón lo enseña.
+   --alto-cabecera-fija lo mide 12-cabecera.js (cambia con el tamaño del texto). 100vh queda de respaldo para
+   navegadores sin dvh (el alto de la pantalla sin las barras del navegador). */
+.cajon {
+  flex: 0 0 var(--ancho-cajon); width: var(--ancho-cajon); max-width: 100%;
+  background: var(--superficie); border-left: var(--ancho) solid var(--linea);
+  padding: 20px; display: flex; flex-direction: column; gap: 18px;
+  position: sticky; top: var(--alto-cabecera-fija, 0px); align-self: flex-start;
+  height: var(--alto-panel-lateral-respaldo);
+  height: var(--alto-panel-lateral);
+  overflow-y: auto; overscroll-behavior: contain;
+  /* Sin barra de desplazamiento a la vista (se sigue desplazando con la rueda, el teclado y el dedo).
+     En su lugar, un fundido arriba o abajo cuando queda contenido en esa dirección: la máscara deja el contenido
+     opaco en el centro y lo difumina hacia el borde. 18-cajon.js pone data-mas-arriba / data-mas-abajo. */
+  scrollbar-width: none;
+  --fundido-arriba: 0px; --fundido-abajo: 0px;
+  mask-image: linear-gradient(to bottom, transparent 0, black var(--fundido-arriba),
+    black calc(100% - var(--fundido-abajo)), transparent 100%);
+  /* Lo que se enfoca o se enseña con el teclado queda fuera de la zona difuminada */
+  scroll-padding-block: var(--alto-fundido-cajon);
+}
+.cajon::-webkit-scrollbar { display: none; }
+.cajon[data-mas-arriba] { --fundido-arriba: var(--alto-fundido-cajon); }
+.cajon[data-mas-abajo] { --fundido-abajo: var(--alto-fundido-cajon); }
+/* Asa de la anchura (PC): una franja de 16 px sobre el borde izquierdo del panel, que no ocupa sitio en la fila
+   (ancho 0, el ::before sobresale). Va pegada como el panel, así que no se va al desplazarlo. La línea solo se ve
+   al pasar el cursor, con el foco o al arrastrar. */
+.asa-cajon {
+  flex: 0 0 0; width: 0; position: sticky; z-index: 6; align-self: flex-start;
+  top: var(--alto-cabecera-fija, 0px);
+  height: var(--alto-panel-lateral-respaldo);
+  height: var(--alto-panel-lateral);
+  cursor: col-resize; touch-action: none;
+}
+.asa-cajon::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--ancho-asa-cajon) / -2); width: var(--ancho-asa-cajon);
+  background: linear-gradient(to right, transparent calc(50% - 2px), var(--apagado) calc(50% - 2px),
+    var(--apagado) calc(50% + 2px), transparent calc(50% + 2px));
+  opacity: 0; transition: opacity .15s;
+}
+.asa-cajon:hover::before, .asa-cajon:focus-visible::before, .asa-cajon.arrastrando::before { opacity: 1; }
+.asa-cajon:focus-visible { outline: none; }
+.asa-cajon:focus-visible::before { outline: 3px solid var(--azul-texto); outline-offset: -3px; }  /* El foco de siempre (01-base.css) */
+.disposicion.cajon-cerrado .asa-cajon { display: none; }
+/* Dentro de un cajón con altura fija, las secciones no se encogen: lo que no cabe se ve desplazando */
+.cajon > * { flex-shrink: 0; }
+.cajon[hidden] { display: none; }
+.cajon-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cajon-cabecera h2 { font-size: 1.125rem; }
+.cajon-seccion { display: flex; flex-direction: column; gap: 8px; border-top: var(--ancho) solid var(--linea); padding-top: 14px; }
+.cajon-seccion-cabecera { display: flex; align-items: baseline; justify-content: space-between; }
+.cajon-seccion .lista-tareas .fila-tarea:first-child { border-top: 0; }
+.cajon .formulario .campo { max-width: none; }
+
+/* Calendario del cajón */
+.calendario-cabecera { display: flex; align-items: center; gap: 6px; }
+.calendario-cabecera h3 { flex: 1 1 auto; text-align: center; }
+.boton-icono { width: var(--toque); padding: 0; font-size: 1.25rem; }
+.calendario-tabla { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.calendario-tabla th { font-size: 0.8125rem; font-weight: 600; color: var(--apagado); padding: 4px 0; }
+.calendario-tabla abbr { text-decoration: none; }
+.calendario-tabla td { padding: 0; }
+.dia-calendario {
+  font: inherit; font-size: 0.875rem; width: 100%; min-height: var(--toque); padding: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: none; color: var(--texto); cursor: pointer;
+  border: var(--ancho) solid transparent; border-radius: var(--radio-boton);
+}
+.dia-calendario:hover { background: var(--interior); }
+/* Hoy: borde y negrita (no solo color) */
+.dia-calendario.es-hoy { border-color: var(--texto); font-weight: 700; }
+.dia-calendario[aria-pressed="true"] { background: var(--azul-suave); border-color: var(--azul-borde); }
+.senales-dia { display: flex; gap: 3px; height: 7px; }
+/* Señales: el examen es un rombo naranja y la fecha un círculo azul (cambia la forma, no solo el color) */
+.senal { display: inline-block; width: 7px; height: 7px; }
+.senal-examen { background: var(--naranja); transform: rotate(45deg); }
+.senal-fecha { background: var(--azul); border-radius: 50%; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8125rem; color: var(--apagado); }
+.leyenda > span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Filtros de la lista de pendientes */
+.filtros { display: flex; flex-wrap: wrap; gap: 6px; }
+.boton-filtro {
+  font: inherit; font-size: 0.8125rem; min-height: var(--toque); padding: 0 12px;
+  border-radius: var(--radio-chip); border: var(--ancho) solid var(--contorno);
+  background: var(--superficie); color: var(--texto); cursor: pointer;
+}
+.boton-filtro[aria-pressed="true"] { border-color: var(--texto); background: var(--interior); font-weight: 700; }
+.filtro-dia { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.875rem; }
+.pestana-cajon {
+  /* Bajo la barra superior si la hay (móvil) */
+  position: fixed; right: 0; top: max(140px, calc(var(--alto-cabecera-fija, 0px) + 24px)); z-index: 5;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  width: var(--ancho-pestana-cajon); padding: 14px 0;
+  background: var(--superficie); border: var(--ancho) solid var(--contorno); border-right: none;
+  border-radius: var(--radio-boton) 0 0 var(--radio-boton); color: var(--texto);
+  font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+}
+.pestana-cajon[hidden] { display: none; }
+.pestana-cajon .texto-vertical { writing-mode: vertical-rl; }
+.contador {
+  font-size: 0.75rem; font-weight: 600; padding: 1px 7px; border-radius: var(--radio-chip);
+  background: var(--naranja); color: var(--naranja-sobre);
+}
+.fondo-hoja { display: none; }
+
+
+/* ===== Tarjetas plegables (37-tarjetas-plegables.js) =====
+   La flecha va arriba a la derecha y es neutra (gris): el naranja es solo del aviso corto y el azul de la información. */
+.tarjeta[data-plegable] > .tarjeta-cabecera { align-items: flex-start; justify-content: space-between; gap: 12px; }
+.tarjeta-cabecera-texto { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; padding-top: 8px; }
+.tarjeta-cuerpo { display: flex; flex-direction: column; gap: 12px; }
+.tarjeta-cuerpo[hidden], .aviso-plegada[hidden], .info-plegada[hidden] { display: none; }
+/* Un botón suelto dentro de una tarjeta no se estira a todo el ancho */
+.tarjeta > .boton, .tarjeta-cuerpo > .boton { align-self: flex-start; }
+.boton-plegar {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--toque); min-height: var(--toque); margin: -4px -8px 0 0; padding: 0;
+  background: transparent; border: var(--ancho) solid var(--linea); border-radius: var(--radio-boton);
+  color: var(--apagado); cursor: pointer;
+}
+.boton-plegar:hover { color: var(--texto); border-color: var(--contorno); }
+.icono-plegar { transition: transform 0.15s ease; }
+.tarjeta-plegada .icono-plegar { transform: rotate(-90deg); }
+.aviso-plegada, .info-plegada { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; color: var(--naranja-texto); }
+.info-plegada { color: var(--azul-texto); }  /* Información (data-info-plegada): azul, con la «i» en vez del triángulo */
+/* Resumen plegable (<summary class="resumen-plegable">): el de un <details> de 44 px, sin marcador del navegador y con la
+   misma flecha que las tarjetas, girada mientras está cerrado. Lo propio de cada sección (peso, color) va en su CSS. */
+.resumen-plegable { list-style: none; cursor: pointer; min-height: var(--toque); display: flex; align-items: center; gap: 8px; }
+.resumen-plegable::-webkit-details-marker { display: none; }
+.resumen-plegable .icono-plegar { flex: 0 0 auto; color: var(--apagado); }
+details:not([open]) > .resumen-plegable .icono-plegar { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .icono-plegar { transition: none; }
+}

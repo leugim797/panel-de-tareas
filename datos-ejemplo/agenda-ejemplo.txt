@@ -1,0 +1,11 @@
+Asignatura	Asunto	Fecha	Días que faltan
+Matemáticas	Trabajo Evaluable (Fracciones)	30/10/2026	Ya pasó
+Filosofía	Examen Unidad 2	03/11/2026	1
+Matemáticas	Test Tema 2.1 Final	04/11/2026	2
+Lengua y Literatura	Test Tema 1.3 Final	06/11/2026	4
+Matemáticas	Trabajo Evaluable (Gráficas)	06/11/2026	4
+Lengua y Literatura	Trabajo Evaluable (Revista)	06/11/2026	4
+Lengua y Literatura	Trabajo Evaluable (Comentario)	13/11/2026	11
+Biología	Presentación de ecosistemas		
+			Ya pasó
+			Ya pasó

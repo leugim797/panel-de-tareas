@@ -1,0 +1,111 @@
+/* ===== Página Hoy ===== */
+/* Foco del día: borde naranja (requiere atención); verde con icono cuando se cumple */
+.tarjeta-foco { border-left: 6px solid var(--naranja); }
+.tarjeta-foco.foco-hecho { border-left-color: var(--verde); }
+.titulo-seccion-pequeno { font-size: 0.8125rem; font-weight: 600; color: var(--naranja-texto); text-transform: uppercase; letter-spacing: .04em; }
+.foco-hecho .titulo-seccion-pequeno { color: var(--verde-texto); }
+.foco-titulo { font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.foco-cumplido { color: var(--verde-texto); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+/* Por confirmar: naranja (requiere atención), como el foco */
+.tarjeta-por-confirmar { border-left: 6px solid var(--naranja); }
+.fila-por-confirmar { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 0; border-top: var(--ancho) solid var(--linea); }
+/* Bandeja de entrada */
+.lista-notas { list-style: none; margin: 0; padding: 0; }
+/* Como las demás listas propias de una tarjeta (04-comun.css): sin la sangría ni el margen de las normales */
+.tarjeta .lista-notas { padding-left: 0; }
+.tarjeta .lista-notas li { margin: 0; }
+.nota-bandeja { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: var(--ancho) solid var(--linea); }
+.nota-bandeja > div { display: flex; flex-direction: column; min-width: 0; }
+.nota-bandeja { flex-wrap: wrap; }
+.nota-bandeja > div:first-child { flex: 1 1 14rem; }
+.nota-bandeja > .acciones-nota { flex-direction: row; flex-shrink: 0; gap: 8px; }
+.nota-bandeja .apagado { font-size: 0.8125rem; }
+/* Hábitos: 7 días de 44 px que caben en el móvil (390 px) */
+.habito { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: var(--ancho) solid var(--linea); }
+.habito:first-of-type { border-top: 0; padding-top: 0; }
+.habito-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.habito-cabecera .apagado { font-size: 0.875rem; }
+.semana-habito { display: flex; gap: 3px; }
+.dia-habito {
+  flex: 1 1 0; min-width: 0; min-height: var(--toque); padding: 0;
+  font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-radius: var(--radio-boton); border: var(--ancho) solid var(--contorno);
+  background: var(--interior); color: var(--texto);
+}
+/* Hecho: verde con marca de verificación (no solo color) */
+.dia-habito[aria-pressed="true"] { background: var(--verde-suave); border-color: var(--verde-borde); color: var(--verde-texto); }
+.dia-habito.es-hoy { outline: 2px solid var(--texto); outline-offset: 1px; }
+/* Día futuro: sin opacidad (bajaba el contraste a 3,6:1); texto apagado (≥ 4,5:1) y borde más tenue */
+.dia-habito:disabled { color: var(--apagado); border-color: var(--linea); cursor: not-allowed; }
+.habito > .boton { align-self: flex-start; }
+
+/* Para hoy: «de ayer» en naranja, porque pide atención */
+.chip-de-ayer { border-color: var(--naranja); color: var(--naranja-texto); font-weight: 600; }
+/* Próximas tareas: el selector de días junto al título; «Vencidas» en rojo */
+.tarjeta-cabecera .campo-en-linea { flex-direction: row; align-items: center; width: auto; flex-wrap: wrap; gap: 4px 8px; }
+.tarjeta-cabecera .campo-en-linea label { font-weight: 400; font-size: 0.875rem; }
+.dia-proximo.dia-vencidas { border-left-color: var(--rojo); }
+/* Cada tarea con su botón «Para hoy»: a la derecha mientras quepa; si no, baja a otra línea */
+.tarjeta .tareas-dia li.fila-proxima { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.fila-proxima-texto { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; }
+.fila-proxima .boton { font-size: 0.875rem; flex-shrink: 0; }
+.fila-proxima .boton[aria-disabled="true"] { cursor: default; }
+
+/* Tarjetas a la medida (rejilla de cada subpestaña; el doble selector gana a «.rejilla > .tarjeta» de 07, que se carga después): cada una pide su ancho en --w y no se estira a todo el ancho; las de
+   lista («Para hoy», «Próximas tareas») sí crecen para repartir el hueco. Anchos del mockup-disposicion.html. */
+.rejilla.rejilla-hoy { align-items: flex-start; --w: 240px; }
+.rejilla.rejilla-hoy > .tarjeta { flex: 0 1 var(--w); min-width: min(100%, 240px); }
+/* En móvil las tarjetas ocupan todo el ancho (el flex-basis con --w las dejaría a medias) */
+@media (max-width: 760px) {
+  .rejilla.rejilla-hoy > .tarjeta { flex: 1 1 100%; }
+}
+.rejilla.rejilla-hoy > .tarjeta-foco { --w: 300px; }
+.rejilla.rejilla-hoy > .tarjeta-por-confirmar { --w: 340px; }
+.rejilla.rejilla-hoy > [aria-labelledby="titulo-para-hoy"] { --w: 420px; flex-grow: 1; }
+.rejilla.rejilla-hoy > [aria-labelledby="titulo-proximos"] { --w: 480px; flex-grow: 1; }
+.rejilla.rejilla-hoy > [aria-labelledby="titulo-bandeja"] { --w: 340px; }
+.rejilla.rejilla-hoy > [aria-labelledby="titulo-habitos"] { --w: 380px; }
+.rejilla.rejilla-hoy > [aria-labelledby="titulo-grafica"] { --w: 340px; }
+
+/* ===== Tablero semanal (Hoy › Semana) =====
+   Una columna por día de lunes a domingo. Se adapta al ancho de su propio contenedor (container query), no al de la
+   ventana: con el cajón abierto o cerrado el tablero cabe distinto. Cada columna necesita --ancho-minimo-dia para leerse
+   (títulos y etiquetas sin partirse letra a letra): 7 columnas solo desde 7 × 150 px + huecos (≈ 1100 px de contenedor);
+   por debajo, columnas de al menos 220 px que bajan de fila; en móvil, una. (Los 1100 px no pueden ser una variable:
+   las variables no valen en la condición de @container, así que se repiten aquí y en --ancho-minimo-dia.) */
+.rejilla.rejilla-hoy > .tarjeta-tablero { --w: 100%; flex-grow: 1; }
+.contenedor-tablero { container: tablero / inline-size; }
+.tablero-semana { --ancho-minimo-dia: 220px; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--ancho-minimo-dia), 1fr)); gap: 8px; }
+@container tablero (min-width: 1100px) {
+  .tablero-semana { --ancho-minimo-dia: 150px; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+.cabecera-tablero { flex-wrap: wrap; align-items: center; }
+.navegacion-tablero { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rango-tablero { font-weight: 600; padding: 0 8px; text-align: center; }
+/* Móvil: las dos flechas en una fila y el rango arriba, a todo el ancho */
+@media (max-width: 760px) {
+  .cabecera-tablero, .navegacion-tablero { flex-direction: column; align-items: stretch; }
+  .navegacion-tablero { display: grid; grid-template-columns: 1fr 1fr; }
+  .rango-tablero { grid-column: 1 / -1; order: -1; }
+}
+.dia-tablero { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px 6px; background: var(--interior); border: var(--ancho) solid var(--linea); border-radius: var(--radio-caja); }
+.dia-tablero.es-hoy { background: var(--superficie); outline: 2px solid var(--sec); outline-offset: -2px; }
+.dia-tablero-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 0 4px; margin: 0; font-size: 0.875rem; }
+.dia-tablero-nombre { color: var(--apagado); }
+.dia-tablero-numero { font-size: 1.5rem; line-height: 1; }
+.dia-tablero > .apagado { padding: 6px 4px; font-size: 0.875rem; }
+.dia-tablero .lista-tareas { display: flex; flex-direction: column; gap: 6px; }
+/* Cada tarea es una cajita: hecha en verde y tachada, vencida en rojo (siempre con ✓ o ⚠ y su palabra, no solo color) */
+.dia-tablero .fila-tarea { padding: 0 6px 6px; background: var(--superficie); border: var(--ancho) solid var(--linea); border-radius: var(--radio-caja); }
+.dia-tablero .fila-tarea .casilla { padding: 8px 0 4px; }
+.dia-tablero .fila-tarea.fila-hecha { background: var(--verde-suave); border-color: var(--verde-borde); color: var(--verde-texto); }
+.dia-tablero .fila-tarea.fila-hecha .fila-tarea-titulo { text-decoration: line-through; }
+.dia-tablero .fila-tarea:has(.fecha-vencida) { background: var(--rojo-suave); border-color: var(--rojo-borde); }
+.dia-tablero .fila-tarea, .dia-tablero .casilla, .dia-tablero .casilla > span { min-width: 0; }
+.dia-tablero .fila-tarea-titulo { overflow-wrap: anywhere; }
+/* En las 7 columnas estrechas el chip «Vencida · fecha» puede partirse en 2 líneas: se acepta, es mejor que desbordar */
+.dia-tablero .fecha-vencida { white-space: normal; }
+/* La etiqueta (asignatura o proyecto) puede ocupar varias líneas: radio de caja, no de píldora, que en dos líneas sería un círculo */
+.dia-tablero .chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; border-radius: var(--radio-caja); padding: 2px 8px; }
+.dia-tablero .acciones-fila { margin-left: 0; justify-content: flex-start; padding-bottom: 0; }

@@ -1,0 +1,16 @@
+/* ===== Móvil: lo de Hogar =====
+   Mismo ancho que 99-movil.css (760 px; en @media no se pueden usar variables). Va con el número 98: después del
+   CSS normal de todas las secciones (así sigue ganando a sus reglas de escritorio) y antes de 99-movil.css, cuyas
+   reglas no tocan estos elementos. */
+@media (max-width: 760px) {
+  /* Menú en una columna: el día encima y comida y cena debajo */
+  .menu-cabecera { display: none; }
+  .menu-dia { grid-template-columns: 1fr; }
+  .menu-dia-nombre { padding-top: 0; }
+  .casilla-menu-etiqueta { display: block; }
+  /* «Platos retirados»: si texto y botones no caben en una línea, los botones pasan debajo y ocupan todo el ancho */
+  .platos-retirados li { flex-wrap: wrap; }
+  .platos-retirados li > span:first-child { flex: 1 1 10rem; }
+  .acciones-plato-retirado { flex: 1 1 auto; }
+  .acciones-plato-retirado .boton, .plato-borrado .boton { flex: 1 1 auto; }
+}

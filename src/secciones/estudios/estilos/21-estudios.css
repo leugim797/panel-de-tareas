@@ -1,0 +1,154 @@
+/* ===== Página Estudios ===== */
+/* Tarjetas de asignatura: son botones que filtran la página */
+.tarjetas-asignaturas { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.tarjeta-asignatura {
+  font: inherit; text-align: left; color: var(--texto); cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; min-height: var(--toque);
+  background: var(--superficie); border: var(--ancho) solid var(--linea); border-radius: var(--radio);
+}
+.tarjeta-asignatura:hover { background: var(--interior); }
+/* Elegida: borde claro y negrita (no solo color) */
+.tarjeta-asignatura[aria-pressed="true"] { border: 2px solid var(--texto); }
+.tarjeta-asignatura[aria-pressed="true"] .tarjeta-asignatura-nombre { text-decoration: underline; text-underline-offset: 4px; }
+.tarjeta-asignatura-nombre { font-weight: 600; }
+.tarjeta-asignatura .apagado { font-size: 0.8125rem; }
+.aviso-filtro {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 10px 14px;
+  border-radius: var(--radio-boton); background: var(--azul-suave); border: var(--ancho) solid var(--azul-borde);
+}
+/* Exámenes y plan de repaso */
+.lista-examenes, .lista-temas { list-style: none; margin: 0; padding: 0; }
+.tarjeta .lista-examenes, .tarjeta .lista-temas { padding-left: 0; }
+.examen { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: var(--ancho) solid var(--linea); margin: 0; }
+.tarjeta .examen, .tarjeta .tema-repaso { margin: 0; }
+.examen-titulo { font-weight: 600; }
+.plan-repaso { display: flex; flex-direction: column; gap: 6px; padding-left: 12px; border-left: 3px solid var(--linea); }
+.plan-repaso p { margin: 0; }
+.tema-repaso { display: flex; align-items: center; gap: 8px; }
+.tema-repaso .casilla { flex: 1 1 auto; padding-top: 0; align-items: center; }
+/* Notas */
+.fila-nota { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 0; border-top: var(--ancho) solid var(--linea); margin: 0; }
+.tarjeta .fila-nota { margin: 0; }
+.fila-nota .fila-movimiento-texto { flex: 1 1 200px; }
+.nota-valor { font-weight: 700; font-size: 1.125rem; }
+/* Media por asignatura: barra azul de 0 a 10 con una marca en el 5 */
+.barra-media { position: relative; overflow: visible; }
+.barra-media > span { border-radius: var(--radio-barra); }
+/* La marca está en la nota de aprobado de Ajustes (--marca-aprobado, que se pone en la lista) */
+.barra-media::after { content: ''; position: absolute; left: var(--marca-aprobado, 50%); top: -4px; bottom: -4px; width: 2px; background: var(--texto); }
+/* Dentro de una caja en columna, la barra no debe crecer para ocupar el espacio que sobra */
+.tarjeta-asignatura .barra-avance { flex: 0 0 auto; }
+
+/* Cambios y «¿Es la misma tarea?» */
+.lista-cambios { list-style: none; margin: 0; padding: 0; }
+.tarjeta .lista-cambios { padding-left: 0; }
+.cambio-fuente { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 0; border-top: var(--ancho) solid var(--linea); margin: 0; }
+.tarjeta .cambio-fuente, .tarjeta .misma-tarea, .tarjeta .pendiente-apuntar { margin: 0; }
+.cambio-tipo { font-weight: 600; color: var(--azul-texto); }
+.cambio-titulo { font-weight: 600; }
+.cambio-fuente .apagado { flex-basis: 100%; font-size: 0.8125rem; }
+.misma-tarea { display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-top: var(--ancho) solid var(--linea); }
+.misma-tarea p { margin: 0; }
+/* Pendientes de apuntar: el contador en naranja (requiere acción) con su número escrito */
+.contador-texto { font-weight: 700; color: var(--naranja-texto); }
+.contador-texto.contador-info { color: var(--azul-texto); }   /* Novedades en las carpetas: información, no pide nada (M-07) */
+/* Móvil: título (con su punto) y contador en una fila que no se envuelve: si no caben, se parte el título. El resto de
+   avisos de la cabecera (info, fallo, nombre) pasan debajo, a toda la fila */
+@media (max-width: 760px) {
+  .tarjeta-cabecera-texto:has(> .contador-texto) { display: grid; grid-template-columns: minmax(0, max-content) max-content; column-gap: 8px; justify-content: start; }
+  /* El punto de sección es una caja aparte: con el título en flex va pegado a él y es el texto el que se parte */
+  .tarjeta-cabecera-texto:has(> .contador-texto) > h2 { display: flex; align-items: baseline; }
+  .tarjeta-cabecera-texto:has(> .contador-texto) > h2::after { flex: 0 0 auto; }
+  .tarjeta-cabecera-texto:has(> .contador-texto) > :not(h2, .contador-texto) { grid-column: 1 / -1; width: 0; min-width: 100%; }
+}
+.pendiente-apuntar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 0; border-top: var(--ancho) solid var(--linea); }
+.pendiente-apuntar .fila-movimiento-texto { flex: 1 1 240px; }
+.etiqueta-espera { font-size: 0.8125rem; font-weight: 600; padding: 2px 10px; border-radius: var(--radio-chip); border: var(--ancho) solid var(--azul-borde); color: var(--azul-texto); }
+
+/* Línea de estado de las fuentes: fina, de una sola línea; pulsarla lleva al bloque completo.
+   Si no cabe (texto grande en móvil), cada fuente baja entera a la línea siguiente en vez de cortarse. */
+.linea-estado-fuentes {
+  font: inherit; font-size: 0.875rem; color: var(--apagado); text-align: left; cursor: pointer;
+  display: flex; flex-wrap: wrap; align-items: center; white-space: nowrap;
+  width: 100%; min-height: var(--toque); padding: 0 2px; background: none; border: 0;
+}
+.linea-estado-fuentes:hover { color: var(--texto); text-decoration: underline; text-underline-offset: 4px; }
+.estado-fuente { display: inline-flex; align-items: center; gap: 4px; }
+/* Desactualizada o sin leer: naranja, con icono y en negrita (no solo el color) */
+.estado-fuente-aviso { color: var(--naranja-texto); font-weight: 600; }
+.separador-estado { padding: 0 6px; }
+.linea-estado-fuentes .texto-corto { display: none; }
+/* Tarjeta de asignatura con «Editar alias» debajo; mientras se editan, ocupa todo el ancho */
+.caja-asignatura { display: flex; flex-direction: column; gap: 6px; }
+.caja-asignatura > .tarjeta-asignatura { flex: 1 1 auto; }
+.caja-asignatura.editando { grid-column: 1 / -1; }
+.formulario-alias { padding: 4px 0 8px; }
+/* Fila «sin asignatura»: el formulario para asignarla va debajo, a todo el ancho */
+.fila-tarea.con-asignar { flex-wrap: wrap; }
+.fila-tarea.con-asignar .asignar-asignatura { flex: 1 1 100%; padding-bottom: 10px; }
+
+/* Prácticas del Excel: su progreso («La estoy terminando») junto a la tarea, en texto apagado (no es un color de
+   significado), y el aviso de la última lectura en naranja con icono (no solo color) */
+.progreso-practica { color: var(--apagado); font-style: italic; }
+.estado-practicas-aviso, .estado-canvas-aviso, .estado-carpetas-aviso { color: var(--naranja-texto); display: flex; gap: 6px; align-items: flex-start; }
+.estado-carpetas-info { color: var(--azul-texto); display: flex; gap: 6px; align-items: flex-start; }  /* El recuento: información */
+
+/* ===== Por revisar y Novedades en las carpetas (39c-carpetas-interfaz.js) ===== */
+/* Buscador (M-07, paso 5): el campo a todo lo ancho y, debajo, cuántos hay (vacío sin buscar) */
+.buscador-carpetas .campo { max-width: none; }
+.resultados-busqueda-carpetas { margin: 8px 0 0; font-weight: 600; }
+.resultados-busqueda-carpetas:empty { display: none; }
+/* Grupos por carpeta principal (M-07): un <details> por carpeta, con su .resumen-plegable (núcleo) */
+.grupos-carpetas { display: flex; flex-direction: column; }
+.grupo-carpetas { border-top: var(--ancho) solid var(--linea); }
+.grupo-carpetas > summary { font-weight: 600; }
+.grupo-carpetas > ul { margin: 0 0 8px; }
+/* Categoría → carpeta → archivo: el título de la categoría, más grande y con más aire encima que los grupos (que van
+   pegados, separados por una raya), para que se lea por encima de ellos. Sin colores nuevos: el estilo final, Etapa 9 */
+.categoria-novedades-carpetas { font-size: 1.125rem; font-weight: 700; margin: 20px 0 6px; }
+.lista-novedades-carpetas { padding-left: 0; list-style: none; }
+.novedad-carpetas { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 0 0; border-top: var(--ancho) solid var(--linea); }
+.novedad-carpetas-nombre, .novedad-carpetas-ruta { min-width: 0; overflow-wrap: anywhere; }
+/* Cada fila (M-07, paso 4): primera línea «subcarpeta · nombre» y debajo «Detalles», un <details> pequeño de 44 px */
+.fila-carpetas-primera { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; max-width: 100%; }
+.fila-carpetas-titulo { min-width: 0; overflow-wrap: anywhere; }
+.fila-carpetas-subcarpeta { color: var(--apagado); }
+/* Parejas (M-07, paso 6): «Posible movimiento de…» / «Copia en…», en azul y con la «i»: es información */
+.pareja-carpetas { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; color: var(--azul-texto); overflow-wrap: anywhere; min-width: 0; }
+.pareja-carpetas .icono { flex: 0 0 auto; }
+.detalle-carpetas { max-width: 100%; }
+.detalle-carpetas > summary { display: inline-flex; gap: 6px; font-size: 0.875rem; color: var(--apagado); }
+.detalle-carpetas > summary .icono-plegar { color: inherit; }
+.detalle-carpetas-contenido { display: flex; flex-direction: column; gap: 2px; padding: 0 0 8px 22px; font-size: 0.875rem; color: var(--apagado); overflow-wrap: anywhere; }
+/* Por revisar (I-19): el texto a la izquierda y la casilla a la derecha. align-items: flex-start para que la casilla no
+   se estire con un texto de varias líneas (lección de I-17); en estrecho, la casilla baja a su propia línea */
+.lista-pendientes-carpetas { padding-left: 0; list-style: none; margin: 0 0 8px; }
+.pendiente-carpetas { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 2px 12px; padding: 4px 0; border-top: var(--ancho) solid var(--linea); }
+.pendiente-carpetas-texto { flex: 1 1 16em; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 10px; }
+.pendiente-carpetas-check { flex: 0 0 auto; align-items: center; padding-top: 0; }
+/* El mismo recuadro que :focus-visible (01-base.css), para el foco que pone el panel tras marcar con el ratón */
+.foco-visible:focus { outline: 3px solid var(--azul-texto); outline-offset: 2px; }
+.aviso-por-revisar p { margin: 0; }
+.aviso-por-revisar a { display: inline-flex; align-items: center; min-height: var(--toque); font-weight: 600; }
+.aviso-cabecera { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; color: var(--naranja-texto); }
+
+/* «Moverlo de A a B» debajo del error de un nombre que ya es de otra asignatura (44-mover-alias.js) */
+.oferta-mover-alias { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.oferta-mover-alias[hidden] { display: none; }
+.oferta-mover-alias .campo { margin: 0; }
+
+/* Estado de las fuentes › Canvas: tareas de la última lectura sin asignatura conocida */
+.lista-sin-asignatura-canvas { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sin-asignatura-canvas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.sin-asignatura-canvas > span { display: flex; flex-direction: column; min-width: 0; }
+.sin-asignatura-canvas .asignar-asignatura { flex-basis: 100%; }
+
+/* Detalle de una barra de «Cumplir a tiempo» o «Entregas por semana» (M-09): una línea por tarea. El marco del detalle
+   (.detalle-grafica) es del núcleo (04-comun.css); estas líneas las pinta Estudios (27-pagina-estudios.js). */
+.lista-detalle-grafica { list-style: none; margin: 0; padding: 0; }
+.tarjeta .lista-detalle-grafica { padding-left: 0; }
+.tarjeta .lista-detalle-grafica > li { margin: 0; }
+.lista-detalle-grafica > li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: var(--ancho) solid var(--linea); overflow-wrap: anywhere; }
+
+/* Tarjeta «Hechas»: el título de cada asignatura cuando se ordena por asignatura */
+.titulo-grupo-hechas { margin: 12px 0 4px; font-size: 0.9375rem; }

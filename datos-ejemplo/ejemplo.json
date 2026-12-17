@@ -1,0 +1,169 @@
+{
+  "app": "panel-tareas",
+  "version": 3,
+  "nota": "Datos ficticios de ejemplo, sacados de los diseños. Al cargarlos, las fechas se desplazan para que fechaBase caiga en el día de hoy.",
+  "fechaBase": "2026-11-01",
+  "colecciones": {
+    "asignaturas": [
+      { "id": "lengua", "nombre": "Lengua y Literatura", "nombreCompleto": "01 Lengua y Literatura", "aliasExcel": ["Lengua y Literatura", "LYL"], "aliasCanvas": ["01 Lengua y Literatura"] },
+      { "id": "musica", "nombre": "Música", "nombreCompleto": "02 Música", "aliasExcel": [], "aliasCanvas": ["02 Música"] },
+      { "id": "biologia", "nombre": "Biología", "nombreCompleto": "03 Biología", "aliasExcel": ["Biología", "BIO"], "aliasCanvas": ["03 Biología"] },
+      { "id": "matematicas", "nombre": "Matemáticas", "nombreCompleto": "04 Matemáticas", "aliasExcel": ["Matemáticas"], "aliasCanvas": ["04 Matemáticas"] },
+      { "id": "dibujo", "nombre": "Dibujo Técnico", "nombreCompleto": "05 Dibujo Técnico Aplicado", "aliasExcel": [], "aliasCanvas": ["05 Dibujo Técnico Aplicado"] },
+      { "id": "geografia", "nombre": "Geografía", "nombreCompleto": "06 Geografía", "aliasExcel": [], "aliasCanvas": ["06 Geografía"] },
+      { "id": "filosofia", "nombre": "Filosofía", "nombreCompleto": "07 Filosofía y Pensamiento (I)", "aliasExcel": ["Filosofía", "FIL"], "aliasCanvas": ["07 Filosofía y Pensamiento (I)"] },
+      { "id": "tecnologia", "nombre": "Tecnología", "nombreCompleto": "08 Tecnología Aplicada", "aliasExcel": [], "aliasCanvas": ["08 Tecnología Aplicada"] },
+      { "id": "fotografia", "nombre": "Curso de Fotografía", "nombreCompleto": "Curso de Iniciación a la Fotografía (miércoles)", "aliasExcel": [], "aliasCanvas": ["Curso de Iniciación a la Fotografía (miércoles)"] }
+    ],
+    "tasks": [
+      { "id": "t01", "titulo": "Trabajo Evaluable (Fracciones)", "categoria": "estudios", "asignatura": "matematicas", "fecha": "2026-10-30", "origen": "excel", "tipo": "entrega", "evaluable": true, "hecha": false, "pendienteDeApuntar": false },
+      { "id": "t02", "titulo": "Repasar apuntes de la Unidad 2", "categoria": "estudios", "asignatura": "filosofia", "fecha": "2026-11-01", "origen": "mia", "tipo": "tarea", "evaluable": false, "hecha": false, "pendienteDeApuntar": false, "notas": "Antes del examen de Filosofía" },
+      { "id": "t03", "titulo": "Examen Unidad 2", "categoria": "estudios", "asignatura": "filosofia", "fecha": "2026-11-03", "origen": "excel", "tipo": "examen", "evaluable": true, "hecha": false, "pendienteDeApuntar": false, "planRepaso": [{ "id": "r1", "texto": "Repasar apuntes de la Unidad 2", "hecho": true }, { "id": "r2", "texto": "Hacer el test de práctica", "hecho": false }] },
+      { "id": "t04", "titulo": "Test Tema 2.1 Final", "categoria": "estudios", "asignatura": "matematicas", "fecha": "2026-11-04", "origen": "excel", "tipo": "examen", "evaluable": true, "hecha": false, "pendienteDeApuntar": false, "planRepaso": [{ "id": "r3", "texto": "Repasar la Unidad 2.1", "hecho": false }, { "id": "r4", "texto": "Rehacer los ejercicios", "hecho": false }] },
+      { "id": "t05", "titulo": "Entregable Sesión 2 · Luz y encuadre", "categoria": "estudios", "asignatura": "fotografia", "fecha": "2026-11-04", "origen": "canvas", "tipo": "entrega", "evaluable": true, "hecha": false, "pendienteDeApuntar": false },
+      { "id": "t06", "titulo": "Entregable Sesión 3 · Retrato en exteriores", "categoria": "estudios", "asignatura": "fotografia", "fecha": "2026-11-04", "origen": "canvas", "tipo": "entrega", "evaluable": true, "hecha": false, "pendienteDeApuntar": false },
+      { "id": "t07", "titulo": "Test Tema 1.3 Final", "categoria": "estudios", "asignatura": "lengua", "fecha": "2026-11-06", "origen": "excel", "tipo": "examen", "evaluable": true, "hecha": false, "pendienteDeApuntar": false },
+      { "id": "t08", "titulo": "Trabajo Evaluable (Gráficas)", "categoria": "estudios", "asignatura": "matematicas", "fecha": "2026-11-06", "origen": "excel", "tipo": "entrega", "evaluable": true, "hecha": false, "pendienteDeApuntar": false },
+      { "id": "t09", "titulo": "Trabajo Evaluable (Revista)", "categoria": "estudios", "asignatura": "lengua", "fecha": "2026-11-06", "origen": "excel", "tipo": "entrega", "evaluable": true, "hecha": false, "pendienteDeApuntar": false },
+      { "id": "t10", "titulo": "Ejercicios tema 4", "categoria": "estudios", "asignatura": "matematicas", "fecha": "2026-11-09", "origen": "mia", "tipo": "tarea", "evaluable": false, "hecha": false, "pendienteDeApuntar": true },
+      { "id": "t11", "titulo": "Cuestionario de la célula", "categoria": "estudios", "asignatura": "biologia", "fecha": "2026-11-13", "origen": "mia", "tipo": "entrega", "evaluable": true, "hecha": false, "pendienteDeApuntar": true },
+      { "id": "t12", "titulo": "Trabajo Evaluable (Comentario)", "categoria": "estudios", "asignatura": "lengua", "fecha": "2026-11-13", "origen": "excel", "tipo": "entrega", "evaluable": true, "hecha": false, "pendienteDeApuntar": false },
+      { "id": "t13", "titulo": "Test Tema 1.1 Final", "categoria": "estudios", "asignatura": "matematicas", "fecha": "2026-10-09", "origen": "excel", "tipo": "examen", "evaluable": true, "hecha": true, "fechaHecha": "2026-10-09", "aTiempo": true, "pendienteDeApuntar": false },
+      { "id": "t14", "titulo": "Test Tema 1.2 Final", "categoria": "estudios", "asignatura": "matematicas", "fecha": "2026-10-16", "origen": "excel", "tipo": "examen", "evaluable": true, "hecha": true, "fechaHecha": "2026-10-16", "aTiempo": true, "pendienteDeApuntar": false },
+      { "id": "t15", "titulo": "Informe de laboratorio", "categoria": "estudios", "asignatura": "biologia", "fecha": "2026-10-16", "origen": "excel", "tipo": "entrega", "evaluable": true, "hecha": true, "fechaHecha": "2026-10-17", "aTiempo": false, "pendienteDeApuntar": false },
+      { "id": "t16", "titulo": "Test Tema 1.1 Final", "categoria": "estudios", "asignatura": "lengua", "fecha": "2026-10-20", "origen": "excel", "tipo": "examen", "evaluable": true, "hecha": true, "fechaHecha": "2026-10-20", "aTiempo": true, "pendienteDeApuntar": false },
+      { "id": "t17", "titulo": "Test Tema 1.2 Final", "categoria": "estudios", "asignatura": "lengua", "fecha": "2026-10-23", "origen": "excel", "tipo": "examen", "evaluable": true, "hecha": true, "fechaHecha": "2026-10-23", "aTiempo": true, "pendienteDeApuntar": false },
+      { "id": "t18", "titulo": "Práctica 4 - Escalas 1", "categoria": "estudios", "asignatura": "musica", "fecha": "2026-10-24", "origen": "canvas", "tipo": "entrega", "evaluable": true, "hecha": true, "fechaHecha": "2026-10-24", "aTiempo": true, "pendienteDeApuntar": false },
+      { "id": "t20", "titulo": "Comprar una cámara de repuesto", "categoria": "proyectos", "fecha": "2026-11-01", "origen": "mia", "tipo": "tarea", "evaluable": false, "hecha": false, "pendienteDeApuntar": false, "notas": "Siguiente paso de «Rutas en bici»" },
+      { "id": "t30", "titulo": "Cambiar las sábanas", "categoria": "hogar", "fecha": "2026-11-01", "origen": "mia", "tipo": "tarea", "evaluable": false, "hecha": false, "pendienteDeApuntar": false, "repetir": { "cada": 3, "unidad": "dias" } },
+      { "id": "t31", "titulo": "Sacar el reciclaje", "categoria": "hogar", "fecha": "2026-11-01", "origen": "mia", "tipo": "tarea", "evaluable": false, "hecha": false, "pendienteDeApuntar": false, "repetir": { "cada": 5, "unidad": "dias" } },
+      { "id": "t32", "titulo": "Revisar el extintor", "categoria": "hogar", "fecha": "2026-12-15", "origen": "mia", "tipo": "tarea", "evaluable": false, "hecha": false, "pendienteDeApuntar": false, "repetir": { "cada": 3, "unidad": "meses" } },
+      { "id": "t33", "titulo": "Arreglar la puerta del armario", "categoria": "hogar", "origen": "mia", "tipo": "tarea", "evaluable": false, "hecha": false, "pendienteDeApuntar": false },
+      { "id": "t34", "titulo": "Ordenar el trastero", "categoria": "hogar", "origen": "mia", "tipo": "tarea", "evaluable": false, "hecha": false, "pendienteDeApuntar": false }
+    ],
+    "notas": [
+      { "id": "n1", "tareaId": "t13", "asignaturaId": "matematicas", "notaDecimas": 70, "fecha": "2026-10-09" },
+      { "id": "n2", "tareaId": "t14", "asignaturaId": "matematicas", "notaDecimas": 65, "fecha": "2026-10-16" },
+      { "id": "n3", "tareaId": "t15", "asignaturaId": "biologia", "notaDecimas": 48, "fecha": "2026-10-16" },
+      { "id": "n4", "tareaId": "t16", "asignaturaId": "lengua", "notaDecimas": 80, "fecha": "2026-10-20" },
+      { "id": "n5", "tareaId": "t17", "asignaturaId": "lengua", "notaDecimas": 95, "fecha": "2026-10-23" }
+    ],
+    "proyectos": [
+      { "id": "revista", "nombre": "Revista literaria", "descripcion": "Trabajo de clase · 4 secciones y 12 textos", "estado": "en-curso", "enlaces": { "repositorio": "https://ejemplo.org/revista-literaria", "publicada": "https://ejemplo.org/revista-literaria/web" }, "tareaEstudiosId": "t09", "creado": "2026-10-20", "ultimaActividad": "2026-10-29" },
+      { "id": "panel", "nombre": "Taller de cerámica", "descripcion": "Aprender lo básico y hacer un juego de tazas", "estado": "en-curso", "enlaces": {}, "creado": "2026-10-24", "ultimaActividad": "2026-11-01" },
+      { "id": "agenda", "nombre": "Blog de viajes y escapadas", "descripcion": "Entradas cortas con fotos de cada viaje", "estado": "en-curso", "enlaces": {}, "creado": "2026-10-15", "ultimaActividad": "2026-10-31" },
+      { "id": "rutas", "nombre": "Rutas en bici", "descripcion": "Tres rutas de un día cerca de casa", "estado": "en-curso", "enlaces": {}, "creado": "2026-10-10", "ultimaActividad": "2026-10-16" }
+    ],
+    "pasos": [
+      { "id": "p01", "proyectoId": "revista", "texto": "Definir las 4 secciones", "orden": 1, "hecho": true, "fechaHecho": "2026-10-21", "descartado": false },
+      { "id": "p02", "proyectoId": "revista", "texto": "Elegir los 12 textos", "orden": 2, "hecho": true, "fechaHecho": "2026-10-25", "descartado": false },
+      { "id": "p03", "proyectoId": "revista", "texto": "Diseñar la portada", "orden": 3, "hecho": true, "fechaHecho": "2026-10-29", "descartado": false },
+      { "id": "p04", "proyectoId": "revista", "texto": "Revisión y entrega", "orden": 4, "hecho": false, "fecha": "2026-11-06", "descartado": false },
+      { "id": "p05", "proyectoId": "revista", "texto": "Corregir con los comentarios del profesor", "orden": 5, "hecho": false, "añadidoEl": "2026-10-30", "descartado": false },
+      { "id": "p06", "proyectoId": "revista", "texto": "Hacer una versión impresa", "orden": 6, "hecho": false, "descartado": false },
+      { "id": "p07", "proyectoId": "revista", "texto": "Añadir un crucigrama", "orden": 7, "hecho": false, "descartado": true, "descartadoEl": "2026-10-28", "motivo": "No da tiempo en este número" },
+      { "id": "p10", "proyectoId": "panel", "texto": "Apuntarse al taller", "orden": 1, "hecho": true, "fechaHecho": "2026-10-24", "descartado": false },
+      { "id": "p11", "proyectoId": "panel", "texto": "Practicar con el torno", "orden": 2, "hecho": true, "fechaHecho": "2026-10-27", "descartado": false },
+      { "id": "p12", "proyectoId": "panel", "texto": "Hacer un cuenco", "orden": 3, "hecho": true, "fechaHecho": "2026-10-30", "descartado": false },
+      { "id": "p13", "proyectoId": "panel", "texto": "Probar los esmaltes", "orden": 4, "hecho": true, "fechaHecho": "2026-11-01", "descartado": false },
+      { "id": "p14", "proyectoId": "panel", "texto": "Modelar las tazas", "orden": 5, "hecho": false, "descartado": false },
+      { "id": "p15", "proyectoId": "panel", "texto": "Primera cocción", "orden": 6, "hecho": false, "descartado": false },
+      { "id": "p16", "proyectoId": "panel", "texto": "Esmaltar las tazas", "orden": 7, "hecho": false, "descartado": false },
+      { "id": "p17", "proyectoId": "panel", "texto": "Segunda cocción", "orden": 8, "hecho": false, "descartado": false },
+      { "id": "p18", "proyectoId": "panel", "texto": "Regalar el juego", "orden": 9, "hecho": false, "descartado": false },
+      { "id": "p20", "proyectoId": "agenda", "texto": "Elegir el nombre", "orden": 1, "hecho": true, "fechaHecho": "2026-10-20", "descartado": false },
+      { "id": "p21", "proyectoId": "agenda", "texto": "Escribir la primera entrada", "orden": 2, "hecho": true, "fechaHecho": "2026-10-31", "descartado": false },
+      { "id": "p22", "proyectoId": "agenda", "texto": "Ordenar las fotos", "orden": 3, "hecho": false, "fecha": "2026-11-10", "descartado": false },
+      { "id": "p23", "proyectoId": "agenda", "texto": "Publicar la segunda entrada", "orden": 4, "hecho": false, "descartado": false },
+      { "id": "p30", "proyectoId": "rutas", "texto": "Elegir las tres rutas", "orden": 1, "hecho": true, "fechaHecho": "2026-10-16", "descartado": false },
+      { "id": "p31", "proyectoId": "rutas", "texto": "Revisar la bici", "orden": 2, "hecho": false, "descartado": false },
+      { "id": "p32", "proyectoId": "rutas", "texto": "Hacer la primera ruta", "orden": 3, "hecho": false, "descartado": false }
+    ],
+    "diario": [
+      { "id": "d1", "proyectoId": "revista", "fecha": "2026-10-21", "texto": "Definidas las 4 secciones." },
+      { "id": "d2", "proyectoId": "revista", "fecha": "2026-10-25", "texto": "Elegidos los 12 textos." },
+      { "id": "d3", "proyectoId": "revista", "fecha": "2026-10-29", "texto": "Terminada la portada." },
+      { "id": "d4", "proyectoId": null, "fecha": "2026-10-25", "tipo": "revision", "texto": "¿Qué he avanzado?\nRevista literaria: Elegir los 12 textos.\nTaller de cerámica: Practicar con el torno.\n\nPrioridad de la próxima semana\nTerminar la portada de la revista." }
+    ],
+    "metas": [
+      { "id": "m1", "texto": "Terminar tres proyectos este curso", "proyectoIds": ["agenda", "revista", "panel"], "pasoIds": [] },
+      { "id": "m2", "texto": "Hacer las tres rutas", "proyectoIds": ["rutas"], "pasoIds": [] },
+      { "id": "m3", "texto": "Tener listo el juego de tazas", "proyectoIds": ["panel"], "pasoIds": ["p18"] }
+    ],
+    "habitos": [
+      { "id": "agua", "nombre": "Beber agua" },
+      { "id": "guitarra", "nombre": "Tocar la guitarra" }
+    ],
+    "habitosMarcas": [
+      { "id": "hm1", "habitoId": "agua", "fecha": "2026-10-26" },
+      { "id": "hm2", "habitoId": "agua", "fecha": "2026-10-27" },
+      { "id": "hm3", "habitoId": "agua", "fecha": "2026-10-30" },
+      { "id": "hm4", "habitoId": "agua", "fecha": "2026-10-31" },
+      { "id": "hm5", "habitoId": "guitarra", "fecha": "2026-10-27" },
+      { "id": "hm6", "habitoId": "guitarra", "fecha": "2026-10-28" }
+    ],
+    "platos": [
+      { "id": "pl01", "nombre": "Lentejas", "ingredientes": ["Chorizo", "Zanahoria", "Patata", "Cebolla", "Pimiento", "Laurel"], "retirado": false },
+      { "id": "pl02", "nombre": "Tortilla de patatas", "ingredientes": ["Patata", "Huevos", "Cebolla"], "retirado": false },
+      { "id": "pl03", "nombre": "Pasta con tomate", "ingredientes": ["Pasta", "Tomate frito"], "retirado": false },
+      { "id": "pl04", "nombre": "Ensalada", "ingredientes": ["Lechuga", "Tomate", "Atún"], "retirado": false },
+      { "id": "pl05", "nombre": "Arroz con pollo", "ingredientes": ["Arroz", "Pollo", "Pimiento"], "retirado": false },
+      { "id": "pl06", "nombre": "Sopa", "ingredientes": [], "retirado": false },
+      { "id": "pl07", "nombre": "Pescado al horno", "ingredientes": [], "retirado": false },
+      { "id": "pl08", "nombre": "Verduras salteadas", "ingredientes": [], "retirado": false },
+      { "id": "pl09", "nombre": "Pizza casera", "ingredientes": [], "retirado": false },
+      { "id": "pl10", "nombre": "Hamburguesas", "ingredientes": [], "retirado": false },
+      { "id": "pl11", "nombre": "Revuelto", "ingredientes": [], "retirado": false },
+      { "id": "pl12", "nombre": "Cocido", "ingredientes": ["Garbanzos", "Chorizo", "Zanahoria"], "retirado": false },
+      { "id": "pl13", "nombre": "Crema de calabacín", "ingredientes": ["Calabacín", "Patata", "Cebolla"], "retirado": false },
+      { "id": "pl14", "nombre": "Macarrones", "ingredientes": [], "retirado": false },
+      { "id": "pl15", "nombre": "Garbanzos", "ingredientes": [], "retirado": false },
+      { "id": "pl16", "nombre": "Pollo al horno", "ingredientes": ["Pollo", "Patata"], "retirado": false },
+      { "id": "pl17", "nombre": "Merluza", "ingredientes": [], "retirado": false },
+      { "id": "pl18", "nombre": "Salmón", "ingredientes": [], "retirado": false },
+      { "id": "pl19", "nombre": "Espaguetis", "ingredientes": [], "retirado": false },
+      { "id": "pl20", "nombre": "Arroz tres delicias", "ingredientes": [], "retirado": false },
+      { "id": "pl21", "nombre": "Curry", "ingredientes": ["Pollo", "Curry en polvo", "Arroz"], "retirado": false }
+    ],
+    "menu": [
+      { "id": "2026-11-02", "fecha": "2026-11-02", "comida": { "platoId": "pl01" }, "cena": { "platoId": "pl02" } },
+      { "id": "2026-11-03", "fecha": "2026-11-03", "comida": { "platoId": "pl03" }, "cena": { "platoId": "pl04" } },
+      { "id": "2026-11-04", "fecha": "2026-11-04", "comida": { "platoId": "pl05" }, "cena": { "platoId": "pl06" } },
+      { "id": "2026-11-05", "fecha": "2026-11-05", "comida": { "platoId": "pl07" }, "cena": { "platoId": "pl08" } },
+      { "id": "2026-11-06", "fecha": "2026-11-06", "comida": { "platoId": "pl09" }, "cena": null },
+      { "id": "2026-11-07", "fecha": "2026-11-07", "comida": { "platoId": "pl10" }, "cena": { "texto": "Albóndigas", "nuevo": true } },
+      { "id": "2026-11-08", "fecha": "2026-11-08", "comida": { "platoId": "pl12" }, "cena": { "platoId": "pl13" } },
+      { "id": "2026-11-11", "fecha": "2026-11-11", "comida": { "platoId": "pl21" }, "cena": null }
+    ],
+    "compra": [
+      { "id": "c1", "texto": "Pollo", "marcado": false },
+      { "id": "c2", "texto": "Chorizo", "marcado": false },
+      { "id": "c3", "texto": "Zanahoria", "marcado": false },
+      { "id": "c4", "texto": "Leche", "marcado": false },
+      { "id": "c5", "texto": "Pan", "marcado": false },
+      { "id": "c6", "texto": "Detergente", "marcado": false },
+      { "id": "c7", "texto": "Curry en polvo", "marcado": false }
+    ],
+    "ingresos": [
+      { "id": "i1", "mes": "2026-11", "concepto": "Ingreso mensual", "importeCentimos": 120000, "diaPrevisto": 10, "cobrado": true, "fecha": "2026-11-01" },
+      { "id": "i2", "mes": "2026-11", "concepto": "Ingreso extra", "importeCentimos": 8000, "cobrado": true, "fecha": "2026-11-04" }
+    ],
+    "gastos": [
+      { "id": "g1", "tipo": "fijo", "mes": "2026-11", "plantillaId": "gf1", "concepto": "Alquiler", "importeCentimos": 48000, "categoria": "Vivienda", "fecha": "2026-11-01", "pagado": true },
+      { "id": "g2", "tipo": "fijo", "mes": "2026-11", "plantillaId": "gf2", "concepto": "Wifi", "importeCentimos": 3000, "categoria": "Teléfono e internet", "fecha": "2026-11-01", "pagado": true },
+      { "id": "g3", "tipo": "fijo", "mes": "2026-11", "plantillaId": "gf3", "concepto": "Teléfono", "importeCentimos": 1000, "categoria": "Teléfono e internet", "fecha": "2026-11-01", "pagado": true },
+      { "id": "g4", "tipo": "fijo", "mes": "2026-11", "plantillaId": "gf4", "concepto": "Curso de idiomas", "importeCentimos": 4500, "categoria": "Educación", "fecha": "2026-11-01", "pagado": true },
+      { "id": "g5", "tipo": "fijo", "mes": "2026-11", "plantillaId": "gf5", "concepto": "Gastos compartidos", "importeCentimos": 15000, "categoria": "Cuenta conjunta", "fecha": "2026-11-01", "pagado": true },
+      { "id": "g6", "tipo": "variable", "concepto": "Luz", "importeCentimos": 4600, "categoria": "Suministros", "fecha": "2026-11-03", "pagado": true },
+      { "id": "g7", "tipo": "variable", "concepto": "Agua", "importeCentimos": 2400, "categoria": "Suministros", "fecha": "2026-11-02", "pagado": true },
+      { "id": "g8", "tipo": "variable", "concepto": "Ocio", "importeCentimos": 3500, "categoria": "Ocio", "fecha": "2026-11-01", "pagado": true }
+    ],
+    "gastosFijosPlantilla": [
+      { "id": "gf1", "concepto": "Alquiler", "importeCentimos": 48000, "categoria": "Vivienda" },
+      { "id": "gf2", "concepto": "Wifi", "importeCentimos": 3000, "categoria": "Teléfono e internet" },
+      { "id": "gf3", "concepto": "Teléfono", "importeCentimos": 1000, "categoria": "Teléfono e internet" },
+      { "id": "gf4", "concepto": "Curso de idiomas", "importeCentimos": 4500, "categoria": "Educación" },
+      { "id": "gf5", "concepto": "Gastos compartidos", "importeCentimos": 15000, "categoria": "Cuenta conjunta" }
+    ]
+  }
+}

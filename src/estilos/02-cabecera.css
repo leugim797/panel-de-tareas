@@ -1,0 +1,84 @@
+/* ===== Navegación: barra lateral (PC) =====
+   Una columna fija a la izquierda, a todo el alto, con fondo opaco: arriba las páginas, abajo (siempre a la vista)
+   el estado de las fuentes, la copia de seguridad, Ajustes y el tamaño del texto. El contenido se aparta con el padding
+   del body. Va por encima del contenido, la pestaña del cajón (5) y el asa (6), pero por debajo del fondo de la hoja
+   del móvil (25), que la oscurece. En móvil se convierte en la barra superior (ver 99-movil.css). */
+.cabecera {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 20;
+  width: var(--ancho-barra-lateral); box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; overflow-y: auto;
+  background: var(--superficie); border-right: var(--ancho) solid var(--linea);
+}
+body { padding-left: var(--ancho-barra-lateral); }
+.marca { font-weight: 700; font-size: 1.375rem; color: var(--texto-titulo); letter-spacing: -0.01em; padding: 0 12px 12px; }
+
+/* Las cuatro páginas y Ajustes: la activa, con fondo, negrita, barra a la izquierda en el color de su sección y
+   aria-current (no depende solo del color). Colores neutros: naranja, azul y verde tienen su significado y no se usan
+   para navegar. El punto de color de la sección solo se ve en el tema Moderno (--ver-punto); el «> » es de Informático. */
+.menu-principal { display: flex; flex-direction: column; gap: 4px; }
+.enlace-ajustes { --sec: var(--linea); }  /* Ajustes no tiene color propio */
+.menu-principal a, .enlace-ajustes {
+  display: flex; align-items: center; gap: 8px; min-height: var(--toque); padding: 0 12px;
+  text-decoration: none; font-size: 1rem; color: var(--apagado);
+  border: var(--ancho) solid transparent; border-left: var(--ancho-marca-pagina) solid transparent; border-radius: var(--radio-boton);
+}
+.menu-principal a:hover, .enlace-ajustes:hover { color: var(--texto); background: var(--interior); }
+.menu-principal a::before {
+  content: ''; display: var(--ver-punto); flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--sec);
+}
+.menu-principal a[aria-current="page"], .enlace-ajustes[aria-current="page"] {
+  color: var(--texto); background: var(--interior); font-weight: 600; border-left-color: var(--sec);
+}
+.menu-principal a[aria-current="page"] .texto-pagina::before, .enlace-ajustes[aria-current="page"] span::before { content: var(--activo-izq); white-space: pre; }
+
+/* Parte de abajo: se pega al fondo de la columna */
+.herramientas { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 12px; border-top: var(--ancho) solid var(--linea); }
+.estado-sync { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 0.8125rem; color: var(--apagado); }
+.estado-sync .punto { margin-left: 12px; }
+.estado-sync .boton { flex: 1 0 100%; }
+/* Sin conexión: aro vacío; conectado: punto relleno (la forma también cambia, no solo el color) */
+.punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--apagado); }
+.punto-azul { background: var(--azul); border-color: var(--azul); }
+.aviso-copia { color: var(--naranja-texto); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+
+/* Copia de seguridad: un botón que despliega sus opciones debajo, dentro de la columna */
+.desplegable > summary { list-style: none; }
+.desplegable > summary::-webkit-details-marker { display: none; }
+#menu-copia > summary { display: flex; justify-content: flex-start; text-align: left; font-size: 0.9375rem; }
+#menu-copia > summary .texto-boton { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+#menu-copia > summary .texto-copia { font-size: 0.8125rem; font-weight: 400; color: var(--apagado); }
+/* Con aviso, la copia pasa a naranja: el botón cambia el color Y el icono (⚠ en el texto de PC, en el botón en móvil) */
+.necesita-copia { border-color: var(--naranja-borde); background: var(--naranja-suave); color: var(--naranja-texto); }
+.necesita-copia:hover { color: var(--naranja-texto); }
+.necesita-copia .texto-copia { color: var(--naranja-texto); }
+/* Los iconos y la insignia del botón de copia son de móvil: en PC el texto ya lo dice todo */
+.icono-descarga, .icono-aviso, .insignia-copia { display: none; }
+.texto-copia-panel { display: none; }
+/* Chevron que indica que se despliega, como los de las tarjetas */
+#menu-copia > summary::after {
+  content: ''; width: 8px; height: 8px; margin-left: auto; flex: 0 0 auto;
+  border: solid var(--apagado); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform 0.15s;
+}
+#menu-copia[open] > summary::after { transform: rotate(45deg); }
+.desplegable-panel { display: flex; flex-direction: column; padding: 4px 0 4px 8px; }
+.desplegable-panel a, .desplegable-panel button {
+  font: inherit; font-size: 0.9375rem; text-align: left;
+  display: flex; align-items: center; gap: 10px;
+  min-height: var(--toque); padding: 0 10px;
+  border: 0; border-radius: var(--radio-caja); background: none; color: var(--texto);
+  text-decoration: none; cursor: pointer;
+}
+.desplegable-panel a:hover, .desplegable-panel button:hover { background: var(--interior); }
+/* Opción que espera algo (la copia, mientras Claude pide confirmación): con aria-disabled, que se ve y se anuncia
+   como desactivada pero se puede enfocar (con disabled, el foco se pierde: I-12) */
+.desplegable-panel button[aria-disabled="true"] { color: var(--apagado); cursor: default; }
+.desplegable-panel button[aria-disabled="true"]:hover { background: none; }
+.desplegable-panel .separador { height: 1px; background: var(--contorno); margin: 6px 4px; }
+.desplegable-panel .nota { font-size: 0.8125rem; color: var(--apagado); padding: 4px 10px 8px; margin: 0; }
+
+/* Ajustes y A− A+ (en móvil quedan tras «Más»; los botones de la barra superior solo se ven allí) */
+.panel-mas { display: flex; flex-direction: column; gap: 4px; }
+.boton-barra-movil { display: none; }
+/* A− y A+: dos botones cuadrados juntos */
+.tamano-texto { display: flex; gap: 4px; }
+.tamano-texto .boton { flex: 1 1 auto; min-width: var(--toque); padding: 0 8px; font-size: 0.875rem; }

@@ -1,0 +1,11 @@
+/* ===== Descartadas (Estudios) =====
+   La tarjeta «Descartadas» y sus filas las pinta Estudios (27-pagina-estudios.js). Estaban en 06-lista-tareas.css
+   (núcleo); el nombre 06b las une justo después de él, para que el orden (la cascada) no cambie. */
+/* Como el texto de una fila con botones (06-lista-tareas.css): ocupa lo que sobra y baja de línea si no cabe */
+.fila-descartada { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; }
+.fila-descartada { display: flex; flex-direction: column; padding: 10px 0; }
+/* «Descartadas» es una tarjeta propia (plegada por defecto); su cuerpo ya va en columna (.tarjeta-cuerpo) */
+.tareas-descartadas .apagado { font-size: 0.875rem; }
+/* «Ver ocultas (N)» en Descartadas: un enlace pequeño (botón con aspecto de enlace), con su objetivo táctil de 44 px */
+.tareas-descartadas .boton-enlace { align-self: flex-start; background: none; border-color: transparent; color: var(--azul-texto);
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 500; padding: 0 6px; }

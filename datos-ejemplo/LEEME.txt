@@ -1,0 +1,11 @@
+Datos de ejemplo (ficticios) que carga el botón «Cargar ejemplo» del menú «Copia de seguridad».
+
+- ejemplo.json: mismo formato que una copia de seguridad del panel (app, version, colecciones),
+  más «fechaBase». Al cargarlo, todas las fechas se desplazan para que fechaBase caiga en el día
+  de hoy, así el ejemplo siempre parece actual.
+- El ejemplo ya va dentro de index.html: «Cargar ejemplo» funciona sin elegir ningún fichero.
+
+Ficheros para probar la lectura a mano (Estudios › Estado de las fuentes), con datos ficticios:
+- agenda-ejemplo.txt: filas como las de la hoja Agenda del Excel, separadas por tabuladores.
+  Ábrelo, copia todo y pégalo en «Pegar filas de la Agenda» (o elígelo con «Elegir un .csv»).
+- canvas-ejemplo.ics: un calendario como el que se descarga de Canvas. Súbelo con «Subir el .ics de Canvas».

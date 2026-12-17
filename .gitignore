@@ -1,0 +1,5 @@
+# Copias de seguridad: contienen datos personales
+panel-copia-*
+
+# Restos de Python
+__pycache__/

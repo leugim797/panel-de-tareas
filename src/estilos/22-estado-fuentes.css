@@ -1,0 +1,10 @@
+/* ===== Estado de las fuentes ===== */
+/* Cada fila (.fuente) la pintan Estudios (Excel, prácticas, Canvas, carpetas) y el núcleo (el calendario «Panel de
+   tareas», 41-calendario-interfaz.js): por eso su aspecto es del núcleo. Va después de 21-estudios.css, donde estaba. */
+.fuente { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: var(--ancho) solid var(--linea); }
+.fuente > div:first-child { display: flex; flex-direction: column; flex: 1 1 260px; }
+.fuente .apagado { font-size: 0.8125rem; }
+/* La ayuda de «Limpiar N tareas de prueba de Canvas» ocupa su propia línea debajo de los botones */
+.fuente .botones > p { flex-basis: 100%; margin: 0; font-size: 0.875rem; }
+/* Aviso de la última lectura del calendario, en naranja con icono (no solo color), como los de Estudios */
+.estado-calendario-aviso { color: var(--naranja-texto); display: flex; gap: 6px; align-items: flex-start; }

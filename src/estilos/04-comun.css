@@ -1,0 +1,96 @@
+/* ===== Piezas comunes a varias páginas =====
+   Cabeceras de tarjeta, listas, botones en fila, huecos «Llega en la Etapa…», «Próximos días» (Hoy y Estudios),
+   formularios en línea, el aviso del formulario del cajón y la gráfica semanal. Estaban en 04-hoy.css hasta la
+   Etapa 7b; van justo antes que él para que el orden (la cascada) no cambie. */
+.tarjeta-cabecera h2 { min-width: 0; overflow-wrap: anywhere; }
+.tarjeta-cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+/* Las listas propias no llevan la sangría ni el margen de las listas normales de una tarjeta */
+.tarjeta .lista-tareas, .tarjeta .tareas-dia, .tarjeta .lista-dias { padding-left: 0; }
+.tarjeta .lista-tareas li, .tarjeta .tareas-dia li, .tarjeta .lista-dias li { margin: 0; }
+.botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.hueco { border-style: dashed; }
+.formulario-en-linea { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.formulario-en-linea .campo { flex: 1 1 240px; max-width: none; }
+/* Próximos días */
+.lista-dias { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.dia-proximo { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 4px solid var(--azul-borde); }
+.dia-proximo.con-examen { border-left-color: var(--naranja); }
+.dia-proximo-nombre { font-weight: 600; }
+.tareas-dia { list-style: none; margin: 0; padding: 0; font-size: 0.875rem; display: flex; flex-direction: column; gap: 2px; }
+/* Gráfica semanal */
+.grafica { width: 100%; height: auto; max-width: 460px; }
+.grafica-barra { fill: var(--verde); }
+/* Trazo de las barras (0 en los dos temas por ahora) y entrada: crecen desde la base al cambiar de página (01-base.css) */
+.grafica-barra, .grafica-barra-pendiente { stroke: var(--texto); stroke-width: var(--trazo-barra); }
+.grafica-barra, .grafica-barra-pendiente, .barra-categoria > span, .barra-avance > span {
+  --barra-inicio: scaleY(0); transform-box: fill-box; transform-origin: bottom;
+}
+#contenido.entrando .grafica-barra, #contenido.entrando .grafica-barra-pendiente,
+#contenido.entrando .barra-categoria > span, #contenido.entrando .barra-avance > span {
+  animation: var(--anim-barra); animation-delay: calc(var(--n, 0) * var(--escalon));
+}
+/* Las barras en horizontal (relleno de una pista) crecen a lo ancho, desde la izquierda */
+.barra-categoria > span, .barra-avance > span { --barra-inicio: scaleX(0); transform-origin: left; border: var(--trazo-barra) solid var(--texto); }
+/* La barra de la semana en curso, suave (aún no ha terminado) */
+.grafica-barra.suave { opacity: .45; }
+/* Entregas por semana: pendientes en suave encima de las hechas */
+.grafica-barra-pendiente { fill: var(--azul); opacity: .4; }
+.grafica-eje { stroke: var(--linea); stroke-width: 1; }
+.grafica-valor, .grafica-etiqueta { fill: var(--texto); font-size: 0.8125rem; text-anchor: middle; font-family: var(--fuente); }
+.grafica-etiqueta, .apagado-svg { fill: var(--apagado); }
+/* Gráfica con detalle (M-09): cada columna es un botón transparente encima del dibujo, de todo su alto.
+   Al pasar el ratón, borde discontinuo; la elegida, borde continuo y claro (cambia la forma, no solo el color;
+   además lleva aria-pressed y el detalle de debajo dice qué semana es). El foco, el de siempre, por dentro. */
+.grafica-con-columnas { position: relative; width: 100%; max-width: 460px; }
+.grafica-con-columnas .grafica { display: block; }
+.grafica-columnas { position: absolute; inset: 0; display: flex; }
+.grafica-columna {
+  flex: 1 1 0; min-width: 0; margin: 0; padding: 0; cursor: pointer;
+  background: transparent; border: 2px solid transparent; border-radius: var(--radio-boton);
+}
+.grafica-columna:hover { border-color: var(--contorno); border-style: dashed; }
+.grafica-columna[aria-pressed="true"] { border-color: var(--texto); border-style: solid; }
+.grafica-columna:focus-visible { outline-offset: -3px; }
+.detalle-grafica { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: var(--ancho) solid var(--linea); }
+.detalle-grafica p { margin: 0; }
+.detalle-grafica .boton[aria-disabled="true"] { cursor: default; }
+/* Aviso del formulario al clasificar una nota */
+.aviso-clasificar {
+  display: flex; flex-direction: column; gap: 8px; width: 100%;
+  padding: 10px 12px; border-radius: var(--radio-boton);
+  background: var(--azul-suave); border: var(--ancho) solid var(--azul-borde); color: var(--azul-texto); font-size: 0.875rem;
+}
+.aviso-clasificar .boton { align-self: flex-start; }
+/* ===== Piezas que comparten dos secciones (Etapa 7b, paso 12) =====
+   Estaban en el CSS de una sección y las pinta también otra; van tal cual. */
+/* Tarjeta ancha en la rejilla (Hogar y Proyectos) */
+.rejilla > .tarjeta-ancha { flex: 2 1 520px; }
+/* Formulario de edición dentro de una lista (Hogar y Estudios) */
+.editar-tarea { padding: 12px 0; }
+/* Aviso «toca hoy» (balance de Hogar y seguimiento de Proyectos) */
+.aviso-toca-hoy h2 { font-size: 1.125rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.etiqueta-toca-hoy { font-size: 0.8125rem; font-weight: 600; padding: 2px 10px; border-radius: var(--radio-chip); border: var(--ancho) solid var(--naranja-borde); color: var(--naranja-texto); }
+.aviso-toca-hoy .boton { align-self: flex-start; }
+/* Listas de movimientos y de categorías con barras (balance de Hogar; notas y fuentes de Estudios) */
+.lista-movimientos { list-style: none; margin: 0; padding: 0; }
+.tarjeta .lista-movimientos, .tarjeta .lista-categorias { padding-left: 0; }
+.tarjeta .lista-movimientos > li, .tarjeta .lista-categorias > li { margin: 0; }
+.fila-movimiento-texto { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; }
+.fila-movimiento-texto .apagado { font-size: 0.8125rem; }
+.importe { font-weight: 600; white-space: nowrap; }
+.fila-categoria .importe { text-align: right; }
+.lista-categorias { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+/* Columnas de ancho fijo para que las barras de todas las filas queden alineadas */
+.fila-categoria { display: grid; grid-template-columns: 140px 1fr 100px; align-items: center; gap: 4px 12px; }
+.barra-categoria { height: 10px; border-radius: var(--radio-barra); background: var(--interior); overflow: hidden; }
+.barra-categoria > span { display: block; height: 100%; background: var(--azul); }
+/* Cifras grandes de los resúmenes (Hogar, Estudios y Proyectos) */
+.cifra-resumen { font-size: 1.5rem; font-weight: 700; }
+.cifra-resumen-texto { font-weight: 600; }
+/* Barra de avance verde (proyectos, metas y asignaturas) y «Hecho» en verde (Proyectos y Estudios) */
+.barra-avance { flex: 1 1 auto; height: 10px; border-radius: var(--radio-barra); background: var(--interior); overflow: hidden; }
+.barra-avance > span { display: block; height: 100%; background: var(--verde); }
+.hecho-texto { color: var(--verde-texto); display: inline-flex; align-items: center; gap: 4px; }
+
+/* Enlaces a Ajustes dentro de un párrafo: área táctil de 44 px (--toque) sin cambiar su aspecto */
+#contenido p a[href^="#ajustes"] { display: inline-flex; align-items: center; min-height: var(--toque); }

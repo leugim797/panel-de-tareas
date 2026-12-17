@@ -1,0 +1,27 @@
+/* ===== Subpestañas (componente común, 36-subpestanas.js) =====
+   Pestañas subrayadas dentro de la página; la activa, con el color de la sección (--sec). Si no caben, la barra se desplaza. */
+.subpestanas {
+  display: flex; gap: var(--hueco-subpestanas); overflow-x: auto; border-bottom: var(--ancho) solid var(--linea); scrollbar-width: none;
+  /* Fija arriba al bajar: en móvil, justo debajo de la barra superior (en PC --alto-cabecera-fija vale 0) */
+  position: sticky; top: var(--alto-cabecera-fija, 0px); z-index: 5; background: var(--fondo);
+}
+/* Al saltar a algo del panel, el navegador lo deja debajo de la barra fija de pestañas (su alto: el botón de 44 px, que tapa el borde). Va como
+   scroll-margin del contenido y no como scroll-padding de la página: este último también empujaría la página al enfocar
+   algo del cajón, que se desplaza por su cuenta. */
+.panel-subpestana * { scroll-margin-top: var(--toque); }
+.subpestana {
+  font: inherit; min-height: var(--toque); padding: 0 14px; white-space: nowrap; cursor: pointer;
+  background: none; border: 0; border-bottom: var(--grosor-subrayado) solid transparent; margin-bottom: calc(-1 * var(--ancho));
+  color: var(--apagado);
+}
+.subpestana[aria-selected="true"] { color: var(--texto); font-weight: 600; border-bottom-color: var(--sec); }
+.subpestana[aria-selected="true"]::before { content: var(--activo-izq); white-space: pre; }
+/* El panel conserva el ritmo de la página: sus tarjetas se separan igual que si estuvieran sueltas */
+.panel-subpestana { display: flex; flex-direction: column; gap: var(--separacion); min-width: 0; }
+/* Contador «⚠ N» de lo que pide atención en la parte (naranja = atención; el rojo queda para las vencidas dentro de la parte).
+   Texto naranja sobre su fondo suave: el par que ya vigila contraste.js. */
+.aviso-subpestana {
+  display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; padding: 0 7px;
+  font-size: 0.75rem; font-weight: 600; border-radius: var(--radio-chip);
+  background: var(--naranja-suave); color: var(--naranja-texto);
+}

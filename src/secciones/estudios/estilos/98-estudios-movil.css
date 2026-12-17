@@ -1,0 +1,11 @@
+/* ===== Móvil: lo de Estudios =====
+   Mismo ancho que 99-movil.css (760 px; en @media no se pueden usar variables). Va con el número 98: después del
+   CSS normal de todas las secciones (así sigue ganando a sus reglas de escritorio) y antes de 99-movil.css, cuyas
+   reglas no tocan estos elementos. */
+@media (max-width: 760px) {
+  /* Línea de estado de las fuentes: texto corto («Excel 3 d · Canvas hoy») para que quepa en una línea */
+  .linea-estado-fuentes .texto-largo { display: none; }
+  .linea-estado-fuentes .texto-corto { display: inline; }
+  .linea-estado-fuentes { font-size: 0.8125rem; }
+  .linea-estado-fuentes .separador-estado { padding: 0 4px; }
+}
